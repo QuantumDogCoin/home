@@ -712,6 +712,7 @@ input.invalid {
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="mint" role="tab">Mint</button>
     <button class="tab-btn" data-tab="register" role="tab">Register Key</button>
+    <button class="tab-btn" data-tab="transfer" role="tab">Transfer</button>
     <button class="tab-btn" data-tab="explorer" role="tab">Explorer</button>
     <button class="tab-btn" data-tab="contracts" role="tab">Contracts</button>
   </nav>
@@ -755,6 +756,20 @@ input.invalid {
         </p>
       </div>
     </div>
+  </div>
+
+  <!-- PQ-authorized transfer -->
+  <div class="tab-panel" id="tab-transfer">
+    <h2>Transfer QDOG</h2>
+    <p class="section-intro">QDOG balances belong to PQ identity IDs (bytes32), not Ethereum wallet addresses. A transfer needs a SPHINCS+ signature created by the holder of the source identity's private key.</p>
+    <div class="panel-grid"><div class="panel">
+      <h3>Authorize transfer</h3>
+      <div class="form-group"><label for="transfer-from">From identity (bytes32)</label><input type="text" id="transfer-from" placeholder="0x + 64 hex characters" spellcheck="false"></div>
+      <div class="form-group"><label for="transfer-to">To identity (bytes32)</label><input type="text" id="transfer-to" placeholder="0x + 64 hex characters" spellcheck="false"></div>
+      <div class="form-group"><label for="transfer-amount">Amount (QDOG)</label><input type="text" id="transfer-amount" placeholder="e.g. 25" inputmode="decimal"></div>
+      <div class="form-group"><label for="transfer-signature">SPHINCS+ signature (3688 bytes, hex)</label><p class="form-hint">Generate this with the project's compatible PQ signer. Never paste a private key here.</p><input type="text" id="transfer-signature" placeholder="0x…" spellcheck="false"></div>
+      <button class="btn btn-primary" id="transfer-btn" style="width:100%" disabled>Transfer unavailable until the deployed signature interface is verified</button><div class="status" id="transfer-status">The exact deployed transfer ABI and signed message format could not be verified, so submission is disabled to protect your tokens.</div>
+    </div><div class="panel"><h3>Before you sign</h3><ul><li>Check the source balance in Explorer.</li><li>The signature must match the exact message encoding required by the deployed contract.</li><li>Submitting the transaction requires an Ethereum wallet for gas; the PQ signature authorizes spending.</li></ul><p class="form-hint">The deployed contract ABI/source could not be reached during this edit. The transfer action stays disabled until its exact on-chain signature is verified.</p></div></div>
   </div>
 
   <!-- Register -->
@@ -809,7 +824,7 @@ input.invalid {
           <label for="ex-id">Identity / ID (bytes32)</label>
           <input type="text" id="ex-id" placeholder="0x…32 bytes…" spellcheck="false">
         </div>
-        <button class="btn btn-outline" id="ex-id-btn" style="width:100%">Look Up</button>
+      <button class="btn btn-outline" id="ex-id-btn" style="width:100%">Look Up balance and identity</button>
         <div class="status" id="ex-id-status"></div>
       </div>
       <div class="panel">
@@ -1247,7 +1262,7 @@ async function lookupAddr() {
 }
 
 /* ---------------- tabs ---------------- */
-const TAB_IDS = ['mint', 'register', 'explorer', 'contracts'];
+const TAB_IDS = ['mint', 'register', 'transfer', 'explorer', 'contracts'];
 
 function activateTab(name, scroll) {
   if (!TAB_IDS.includes(name)) return;
