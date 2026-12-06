@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="QuantumDog (QDOG) — a post-quantum token on Ethereum secured by a stateless SPHINCS+ C13 verifier. Mint, register your PQ public key, and explore on-chain balances.">
+<title>QuantumDog — Post-Quantum Token on Ethereum</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a1a1a'/%3E%3Crect x='2' y='1' width='2' height='1' fill='%23f2b843'/%3E%3Crect x='12' y='1' width='2' height='1' fill='%23f2b843'/%3E%3Crect x='1' y='2' width='4' height='2' fill='%23f2b843'/%3E%3Crect x='11' y='2' width='4' height='2' fill='%23f2b843'/%3E%3Crect x='1' y='4' width='14' height='9' fill='%23f2b843'/%3E%3Crect x='2' y='5' width='12' height='2' fill='%23ffd97a'/%3E%3Crect x='4' y='7' width='2' height='1' fill='%23241305'/%3E%3Crect x='10' y='7' width='2' height='1' fill='%23241305'/%3E%3Crect x='4' y='8' width='8' height='4' fill='%23fff6e8'/%3E%3Crect x='7' y='9' width='2' height='1' fill='%23241305'/%3E%3Crect x='7' y='10' width='2' height='1' fill='%23e8708a'/%3E%3Crect x='2' y='13' width='12' height='1' fill='%23f2b843'/%3E%3Crect x='4' y='14' width='8' height='1' fill='%23f2b843'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   QuantumDog — Pixel-Fortress inspired styles
+   ============================================ */
+:root {
+  --color-primary: #228b22;
+  --color-primary-dark: #1a6b1a;
+  --color-primary-light: #2db92d;
+  --color-accent: #ffd700;
+  --color-accent-dark: #ccac00;
+  --color-bg-dark: #1a1a1a;
+  --color-bg-darker: #0f0f0f;
+  --color-text-light: #ffffff;
+  --color-text-muted: #ffffff8c;
+  --color-text-gold: #ffd700;
+  --color-border: #ffd700;
+  --max-width-container: 1200px;
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  --font-heading: 'Jacquarda Bastarda 9', fantasy, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-glow: 0 0 20px rgba(255, 215, 0, 0.3);
+  --shadow-glow-strong: 0 0 30px rgba(255, 215, 0, 0.6);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: normal;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+}
+
+h1 { font-size: 3.5rem; font-family: var(--font-heading); }
+h2 { font-size: 2.5rem; text-align: center; margin-bottom: var(--spacing-md); color: var(--color-accent); text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.25rem; }
+
+p { margin-bottom: var(--spacing-sm); }
+
+a { color: var(--color-accent); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--color-accent-dark); }
+
+.container {
+  max-width: var(--max-width-container);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* ============================================
+   Navigation Bar
+   ============================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(to bottom, rgba(26, 26, 26, 0.95), rgba(26, 26, 26, 0.65));
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--color-accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.nav-container {
+  max-width: var(--max-width-container);
+  margin: 0 auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-family: var(--font-heading);
+  font-size: max(1.2rem, 2.25dvw);
+  color: var(--color-accent);
+}
+
+.nav-logo img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--color-text-light);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--color-accent);
+  background: rgba(255, 215, 0, 0.1);
+}
+
+#connect-btn {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-text-light);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-accent);
+  font-weight: bold;
+  box-shadow: var(--shadow-glow);
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  transition: all var(--transition-normal);
+}
+
+#connect-btn:hover {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+#connect-btn.connected {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  color: var(--color-bg-dark);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 66vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-bg-darker) 0%, var(--color-primary-dark) 100%);
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 215, 0, 0.03) 2px,
+      rgba(255, 215, 0, 0.03) 4px
+    );
+  animation: scanlines 10s linear infinite;
+}
+
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(20px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.hero-logo {
+  width: clamp(110px, 16dvh, 190px);
+  height: clamp(110px, 16dvh, 190px);
+  image-rendering: pixelated;
+  margin: 0 auto var(--spacing-md);
+  display: block;
+  filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.8));
+  }
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 8dvw, 4.5rem);
+  color: var(--color-accent);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 2px;
+}
+
+.hero-tagline {
+  font-size: clamp(1.4rem, 3.5dvw, 2rem);
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xs);
+  font-weight: 300;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2.5dvw, 1.5rem);
+  color: var(--color-primary-light);
+  margin-bottom: var(--spacing-xs);
+  font-weight: 500;
+}
+
+.hero-genre {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: var(--spacing-md);
+  font-weight: 400;
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: 2px solid transparent;
+  text-decoration: none;
+  font-size: 1rem;
+  font-family: var(--font-body);
+}
+
+.btn-large {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 1.25rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-text-light);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  color: var(--color-bg-dark);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #ffed4e, var(--color-accent));
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 215, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================
+   Sections
+   ============================================ */
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.section-alt {
+  background: linear-gradient(to bottom, var(--color-bg-dark), var(--color-bg-darker));
+}
+
+.section-intro {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto var(--spacing-lg);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================
+   Stats
+   ============================================ */
+.stats {
+  padding: var(--spacing-lg) 0;
+  background: var(--color-bg-dark);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(34, 139, 34, 0.12), rgba(26, 26, 26, 0.9));
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   Panels / Forms
+   ============================================ */
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+.panel {
+  background: linear-gradient(135deg, rgba(34, 139, 34, 0.15), rgba(26, 26, 26, 0.92));
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-normal);
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+}
+
+.panel h3 { color: var(--color-accent); }
+
+.panel p, .panel li { color: rgba(255, 255, 255, 0.85); }
+.panel ul { padding-left: 1.25rem; margin-bottom: var(--spacing-sm); }
+
+.form-group { margin-bottom: var(--spacing-sm); }
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-xs);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: var(--color-bg-darker);
+  border: 2px solid var(--color-accent-dark);
+  border-radius: var(--radius-md);
+  color: var(--color-text-light);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+input.invalid {
+  border-color: #e05555;
+  box-shadow: 0 0 12px rgba(224, 85, 85, 0.4);
+}
+
+.output-box {
+  background: var(--color-bg-darker);
+  border: 1px dashed var(--color-accent-dark);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-accent);
+  word-break: break-all;
+  min-height: 2.4rem;
+}
+
+.status {
+  margin-top: var(--spacing-sm);
+  font-size: 0.9rem;
+  min-height: 1.4rem;
+  word-break: break-word;
+}
+
+.status.ok { color: var(--color-primary-light); }
+.status.err { color: #ff8080; }
+.status a { word-break: break-all; }
+
+.mono { font-family: var(--font-mono); font-size: 0.8rem; }
+
+.inline-actions { display: flex; gap: var(--spacing-xs); flex-wrap: wrap; margin-top: var(--spacing-xs); }
+
+.btn-mini {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.btn-mini:hover { background: rgba(255, 215, 0, 0.15); }
+
+/* ============================================
+   Tabs
+   ============================================ */
+.tabs-wrap {
+  max-width: var(--max-width-container);
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-lg);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+  justify-content: center;
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.tab-btn {
+  background: transparent;
+  color: var(--color-text-light);
+  border: 2px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--color-accent);
+  background: rgba(255, 215, 0, 0.08);
+}
+
+.tab-btn.active {
+  color: var(--color-accent);
+  background: linear-gradient(135deg, rgba(34, 139, 34, 0.35), rgba(26, 26, 26, 0.95));
+  border-color: var(--color-accent);
+  border-bottom: 2px solid var(--color-bg-dark);
+  margin-bottom: -2px;
+  box-shadow: var(--shadow-glow);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadein 0.3s ease; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tab-panel h2 { margin-bottom: var(--spacing-sm); }
+
+/* ============================================
+   Contracts
+   ============================================ */
+.contract-card {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(26, 26, 26, 0.95));
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.contract-card h3 { color: var(--color-accent); }
+
+.contract-addr {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  word-break: break-all;
+  margin-bottom: var(--spacing-sm);
+}
+
+.param-list { list-style: none; padding: 0; margin-bottom: 0; }
+.param-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+  font-size: 0.85rem;
+}
+.param-list li:last-child { border-bottom: none; }
+.param-list .k { color: var(--color-text-muted); }
+.param-list .v { font-family: var(--font-mono); color: var(--color-accent); }
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+  background: var(--color-bg-darker);
+  border-top: 2px solid var(--color-accent);
+  padding: var(--spacing-lg) 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.footer .footer-logo {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4));
+  margin: 0 auto var(--spacing-sm);
+  display: block;
+}
+
+.footer a { color: rgba(255, 215, 0, 0.75); }
+.footer p { margin-bottom: var(--spacing-xs); }
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+  :root {
+    --spacing-lg: 3rem;
+    --spacing-xl: 4rem;
+  }
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; }
+  .nav-links { gap: var(--spacing-sm); }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+<script>window.ethers || document.write('<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"><\/script>');</script>
+</head>
+<body>
+<!-- ============================================
+     Navigation
+     ============================================ -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="nav-logo" href="#top">
+      <img src="https://raw.githubusercontent.com/QuantumDogCoin/home/refs/heads/main/QuantumDogCoin.png" alt="QuantumDog logo">
+      QuantumDog
+    </a>
+    <div class="nav-links">
+      <a href="#mint" class="tab-link">Mint</a>
+      <a href="#register" class="tab-link">Register Key</a>
+      <a href="#explorer" class="tab-link">Explorer</a>
+      <a href="#contracts" class="tab-link">Contracts</a>
+      <button id="connect-btn">Connect Wallet</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================
+     Hero
+     ============================================ -->
+<header class="hero" id="top">
+  <div class="hero-background"></div>
+  <div class="hero-content">
+    <img class="hero-logo" src="https://raw.githubusercontent.com/QuantumDogCoin/home/refs/heads/main/QuantumDogCoin.png" alt="QuantumDog logo">
+    <h1 class="hero-title">QuantumDog</h1>
+    <p class="hero-tagline">A post-quantum token, guarded by stateless hash signatures.</p>
+    <p class="hero-subtitle">QDOG • Ethereum Mainnet • SPHINCS+ C13</p>
+    <div class="hero-cta">
+      <a href="#mint" class="btn btn-primary btn-large tab-link">Mint 100,000 QDOG</a>
+      <a href="https://etherscan.io/address/0x0aA2a33841BFF0859f4a76c045f1e1B64e92ee7B" target="_blank" rel="noopener" class="btn btn-outline btn-large">View Contract</a>
+    </div>
+    <p class="hero-note">Mint price 0.005 ETH — 10,000 mints total — 2 mints per address</p>
+  </div>
+</header>
+
+<!-- ============================================
+     Stats (live from Ethereum)
+     ============================================ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total-mints">…</div>
+        <div class="stat-label">Mints Used</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-mints-left">…</div>
+        <div class="stat-label">Mints Remaining</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-supply">…</div>
+        <div class="stat-label">QDOG Total Supply</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0.005 ETH</div>
+        <div class="stat-label">Price per Mint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     Tabs
+     ============================================ -->
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="mint" role="tab">Mint</button>
+    <button class="tab-btn" data-tab="register" role="tab">Register Key</button>
+    <button class="tab-btn" data-tab="explorer" role="tab">Explorer</button>
+    <button class="tab-btn" data-tab="contracts" role="tab">Contracts</button>
+  </nav>
+
+  <!-- Mint -->
+  <div class="tab-panel active" id="tab-mint">
+    <h2>Mint QDOG</h2>
+    <p class="section-intro">
+      Every mint sends <strong>0.005 ETH</strong> and credits <strong>100,000 QDOG</strong> to a
+      post-quantum identity — a 32-byte ID derived from a SPHINCS+ public key.
+      Each address may mint at most <strong>2 times</strong>, out of 10,000 mints total.
+    </p>
+    <div class="panel-grid">
+      <div class="panel">
+        <h3>Mint to an identity</h3>
+        <div class="form-group">
+          <label for="mint-to">Destination ID (bytes32)</label>
+          <p class="form-hint">0x + 64 hex characters — the keccak256 hash of a registered PQ public key.</p>
+          <input type="text" id="mint-to" placeholder="0x0000…0000" spellcheck="false">
+        </div>
+        <div class="inline-actions">
+          <button class="btn-mini" id="mint-use-mine" style="display:none">Use my registered ID</button>
+        </div>
+        <button class="btn btn-primary" id="mint-btn" style="width:100%;margin-top:1rem">Mint for 0.005 ETH</button>
+        <div class="status" id="mint-status"></div>
+      </div>
+      <div class="panel">
+        <h3>Your wallet</h3>
+        <ul>
+          <li><strong>Mints used:</strong> <span class="mono" id="wallet-mints">connect your wallet</span></li>
+          <li><strong>ETH balance:</strong> <span class="mono" id="wallet-eth">—</span></li>
+          <li><strong>Network:</strong> <span class="mono" id="wallet-net">Ethereum Mainnet required</span></li>
+        </ul>
+        <p style="margin-top:1rem">
+          No PQ identity yet? <a href="#register" class="tab-link">Register your SPHINCS+ public key</a> first —
+          the mint destination is a PQ identity, not a regular address.
+        </p>
+        <p class="form-hint" style="margin-top:1rem">
+          Note: transfers and burns are authorized by 3,688-byte SPHINCS+ signatures.
+          They are executed with PQ signer tooling — this page keeps your keys in your wallet.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <div class="tab-panel" id="tab-register">
+    <h2>Register Your PQ Public Key</h2>
+    <p class="section-intro">
+      Registration publishes your <strong>64-byte SPHINCS+ public key</strong>
+      (<span class="mono">pkSeed ‖ pkRoot</span>) on-chain. Your identity becomes
+      <span class="mono">id = keccak256(pk)</span> — the bytes32 that holds QDOG balances
+      and authorizes transfers via SPHINCS+ signatures.
+    </p>
+    <div class="panel-grid">
+      <div class="panel">
+        <h3>Public key</h3>
+        <div class="form-group">
+          <label for="reg-pk">SPHINCS+ public key (64 bytes)</label>
+          <p class="form-hint">0x + 128 hex characters. Canonical keys only: the last 16 bytes of pkSeed and of pkRoot must be zero.</p>
+          <input type="text" id="reg-pk" placeholder="0x…64 bytes…" spellcheck="false">
+        </div>
+        <button class="btn btn-secondary" id="register-btn" style="width:100%;margin-top:0.5rem">Register Key</button>
+        <div class="status" id="register-status"></div>
+      </div>
+      <div class="panel">
+        <h3>Identity preview</h3>
+        <div class="form-group">
+          <label>Your ID (computed locally)</label>
+          <div class="output-box" id="reg-id">enter a public key…</div>
+        </div>
+        <div class="form-group">
+          <label>Cannonical check</label>
+          <div class="output-box" id="reg-check">—</div>
+        </div>
+        <div class="inline-actions">
+          <button class="btn-mini" id="reg-copy" style="display:none">Copy ID</button>
+          <button class="btn-mini" id="reg-send-mint" style="display:none">Use as mint destination</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Explorer -->
+  <div class="tab-panel" id="tab-explorer">
+    <h2>Explorer</h2>
+    <p class="section-intro">
+      Look up any identity or address straight from the chain. No wallet needed —
+      reads run on public Ethereum RPC nodes.
+    </p>
+    <div class="panel-grid">
+      <div class="panel">
+        <h3>Lookup an identity</h3>
+        <div class="form-group">
+          <label for="ex-id">Identity / ID (bytes32)</label>
+          <input type="text" id="ex-id" placeholder="0x…32 bytes…" spellcheck="false">
+        </div>
+        <button class="btn btn-outline" id="ex-id-btn" style="width:100%">Look Up</button>
+        <div class="status" id="ex-id-status"></div>
+      </div>
+      <div class="panel">
+        <h3>Lookup an address</h3>
+        <div class="form-group">
+          <label for="ex-addr">Ethereum address (20 bytes)</label>
+          <input type="text" id="ex-addr" placeholder="0x…20 bytes…" spellcheck="false">
+        </div>
+        <button class="btn btn-outline" id="ex-addr-btn" style="width:100%">Look Up</button>
+        <div class="status" id="ex-addr-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contracts -->
+  <div class="tab-panel" id="tab-contracts">
+    <h2>Contracts</h2>
+    <div class="panel-grid" style="margin-top:2rem">
+      <div class="contract-card">
+        <h3>QuantumDog (QDOG)</h3>
+        <div class="contract-addr">0x0aA2a33841BFF0859f4a76c045f1e1B64e92ee7B</div>
+        <a class="btn btn-outline" href="https://etherscan.io/address/0x0aA2a33841BFF0859f4a76c045f1e1B64e92ee7B" target="_blank" rel="noopener">Etherscan ↗</a>
+        <ul class="param-list" style="margin-top:1rem;text-align:left">
+          <li><span class="k">Name / Symbol</span><span class="v">Quantum Dog / QDOG</span></li>
+          <li><span class="k">Decimals</span><span class="v">18</span></li>
+          <li><span class="k">Max supply</span><span class="v">1,000,000,000 QDOG</span></li>
+          <li><span class="k">Mints / mint size</span><span class="v">10,000 × 100,000 QDOG</span></li>
+          <li><span class="k">Mint price / limit</span><span class="v">0.005 ETH / 2 per address</span></li>
+          <li><span class="k">License</span><span class="v">MIT</span></li>
+        </ul>
+      </div>
+      <div class="contract-card">
+        <h3>SphincsC13Asm (Verifier)</h3>
+        <div class="contract-addr">0x7d3d845f35D76E7e6cdf13Ea42e09607145f5Cc2</div>
+        <a class="btn btn-outline" href="https://etherscan.io/address/0x7d3d845f35D76E7e6cdf13Ea42e09607145f5Cc2" target="_blank" rel="noopener">Etherscan ↗</a>
+        <ul class="param-list" style="margin-top:1rem;text-align:left">
+          <li><span class="k">Scheme</span><span class="v">SPHINCS+ C13 (W+C_F+C)</span></li>
+          <li><span class="k">Params (h,d,a,k,w)</span><span class="v">22, 2, 19, 7, 8</span></li>
+          <li><span class="k">WOTS chains / target</span><span class="v">l=43 / sum=208</span></li>
+          <li><span class="k">Signature size</span><span class="v">3,688 bytes</span></li>
+          <li><span class="k">Hash function</span><span class="v">keccak256 (native)</span></li>
+          <li><span class="k">Address layout</span><span class="v">FIPS 205 §4.2</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     Footer
+     ============================================ -->
+<footer class="footer">
+  <div class="container">
+    <img class="footer-logo" src="https://raw.githubusercontent.com/QuantumDogCoin/home/refs/heads/main/QuantumDogCoin.png" alt="QuantumDog logo">
+    <p>QuantumDog (QDOG) — a post-quantum experiment on Ethereum mainnet.</p>
+    <p>Static dApp: no backend, no tracking, keys never leave your wallet. Reads use public RPC nodes.</p>
+    <p>Contracts are MIT-licensed · verifier by Nicolas Consigny (ethereum.org) · This site is community tooling, use at your own risk.</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+/* ---------------- constants ---------------- */
+const QDOG_ADDR   = '0x0aA2a33841BFF0859f4a76c045f1e1B64e92ee7B';
+const VERIFIER    = '0x7d3d845f35D76E7e6cdf13Ea42e09607145f5Cc2';
+const CHAIN_ID    = 1;
+const MINT_PRICE  = '0.005';
+const RPCS = [
+  'https://ethereum-rpc.publicnode.com',
+  'https://eth.llamarpc.com',
+  'https://cloudflare-eth.com'
+];
+
+const ABI = [
+  'function mint(bytes32 toId) payable',
+  'function register(bytes pqPk) returns (bytes32)',
+  'function name() view returns (string)',
+  'function symbol() view returns (string)',
+  'function totalSupply() view returns (uint256)',
+  'function totalMints() view returns (uint256)',
+  'function MAX_MINTS() view returns (uint256)',
+  'function MINT_AMOUNT() view returns (uint256)',
+  'function MINT_PRICE() view returns (uint256)',
+  'function MINTS_PER_ADDRESS() view returns (uint256)',
+  'function mintedCount(address) view returns (uint256)',
+  'function balanceOf(bytes32) view returns (uint256)',
+  'function nonces(bytes32) view returns (uint256)',
+  'function publicKeys(bytes32) view returns (bytes)',
+  'function verifier() view returns (address)',
+  'function beneficiary() view returns (address)'
+];
+
+const ERRORS = {
+  '0xd92e233d': 'ZeroAddress — the destination ID is zero.',
+  '0x4a8bdce3': 'ZeroVerifier',
+  '0x776cceeb': 'ZeroBeneficiary',
+  '0x63434f0e': 'BadPkLength — the public key must be exactly 64 bytes.',
+  '0x3a81d6fc': 'AlreadyRegistered — this public key is already on-chain.',
+  '0xaba47339': 'NotRegistered — this ID has no public key registered.',
+  '0x644d871f': 'NotBeneficiary',
+  '0xff633a38': 'LengthMismatch',
+  '0xf4d678b8': 'InsufficientBalance',
+  '0x13be252b': 'InsufficientAllowance',
+  '0x0a6323ab': 'UnboundedAllowance',
+  '0x8baa579f': 'InvalidSignature',
+  '0x635a2d9b': 'MaxMintsReached — all 10,000 mints are done.',
+  '0xb643bfa6': 'MintLimitExceeded — this address already used its 2 mints.',
+  '0x788a686f': 'WrongPayment — send exactly 0.005 ETH.',
+  '0x6d963f88': 'EthTransferFailed'
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (id) => document.getElementById(id);
+const fmtQdog = (wei) => {
+  const n = Number(ethers.utils.formatUnits(wei, 18));
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+};
+const fmtInt = (n) => Number(n).toLocaleString('en-US');
+const txLink = (hash) =>
+  `<a href="https://etherscan.io/tx/${hash}" target="_blank" rel="noopener">${hash.slice(0, 18)}…</a>`;
+const short = (a) => a ? a.slice(0, 8) + '…' + a.slice(-6) : '';
+
+function setStatus(id, msg, cls) {
+  const el = $(id);
+  el.className = 'status' + (cls ? ' ' + cls : '');
+  el.innerHTML = msg;
+}
+
+const isHex32 = (s) => /^0x[0-9a-fA-F]{64}$/.test(s);
+const isHex20 = (s) => /^0x[0-9a-fA-F]{40}$/.test(s);
+const isHex64B = (s) => /^0x[0-9a-fA-F]{128}$/.test(s);
+
+/* Canonical SPHINCS+ pk: low 128 bits of pkSeed AND pkRoot must be zero */
+function pkCanonical(pkHex) {
+  try {
+    const b = ethers.utils.arrayify(pkHex);
+    for (let i = 16; i < 32; i++) if (b[i] !== 0) return false;
+    for (let i = 48; i < 64; i++) if (b[i] !== 0) return false;
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ---------------- read provider ---------------- */
+let readProvider = null;
+let readContract = null;
+
+async function pickRPC() {
+  for (const url of RPCS) {
+    try {
+      const p = new ethers.providers.JsonRpcProvider(url, CHAIN_ID);
+      await p.getBlockNumber();
+      readProvider = p;
+      readContract = new ethers.Contract(QDOG_ADDR, ABI, p);
+      return p;
+    } catch (e) { /* try next */ }
+  }
+  throw new Error('no RPC reachable');
+}
+
+async function refreshStats() {
+  if (!readContract) return;
+  try {
+    const [mints, supply, maxMints] = await Promise.all([
+      readContract.totalMints(),
+      readContract.totalSupply(),
+      readContract.MAX_MINTS()
+    ]);
+    $('stat-total-mints').textContent = fmtInt(mints) + ' / ' + fmtInt(maxMints);
+    $('stat-mints-left').textContent = fmtInt(maxMints - mints);
+    $('stat-supply').textContent = fmtQdog(supply) + ' QDOG';
+  } catch (e) {
+    $('stat-total-mints').textContent = 'unavailable';
+    $('stat-mints-left').textContent = 'unavailable';
+    $('stat-supply').textContent = 'unavailable';
+  }
+}
+
+/* ---------------- wallet ---------------- */
+let signer = null;
+let signerContract = null;
+
+function decodeTxError(err) {
+  const data = err && (err.data || (err.error && err.error.data));
+  if (typeof data === 'string' && data.startsWith('0x') && data.length >= 10) {
+    const sel = data.slice(0, 10);
+    if (ERRORS[sel]) return ERRORS[sel];
+    // Error(string)
+    try {
+      const reason = new ethers.utils.Interface(['function Error(string)'])
+        .decodeFunctionData('Error', '0x' + data.slice(10));
+      if (reason && reason[0]) return 'Reverted: ' + reason[0];
+    } catch (e) { /* not Error(string) */ }
+  }
+  if (err && (err.code === 4001 || err.code === 'ACTION_REJECTED'))
+    return 'Transaction rejected in wallet.';
+  return (err && err.message) ? err.message : String(err);
+}
+
+async function ensureMainnet(provider) {
+  const net = await provider.getNetwork();
+  if (net.chainId === CHAIN_ID) return true;
+  try {
+    await window.ethereum.request({
+      method: 'wallet_switchEthereumChain',
+      params: [{ chainId: '0x1' }]
+    });
+  } catch (e) {
+    setStatus('mint-status', 'Please switch your wallet to Ethereum Mainnet (chain 1).', 'err');
+    return false;
+  }
+  const net2 = await provider.getNetwork();
+  return net2.chainId === CHAIN_ID;
+}
+
+async function connectWallet() {
+  if (!window.ethereum) {
+    setStatus('mint-status', 'No Ethereum wallet found. Install MetaMask (or any EIP-1193 wallet) first.', 'err');
+    return null;
+  }
+  try {
+    const provider = new ethers.providers.Web3Provider(window.ethereum, CHAIN_ID);
+    await provider.send('eth_requestAccounts', []);
+    const ok = await ensureMainnet(provider);
+    signer = provider.getSigner();
+    signerContract = new ethers.Contract(QDOG_ADDR, ABI, signer);
+    const addr = await signer.getAddress();
+    const bal = await provider.getBalance(addr);
+    return { addr, bal, ok };
+  } catch (e) {
+    setStatus('mint-status', decodeTxError(e), 'err');
+    return null;
+  }
+}
+
+async function refreshWallet() {
+  if (!window.ethereum) return;
+  try {
+    const provider = new ethers.providers.Web3Provider(window.ethereum, CHAIN_ID);
+    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+    if (!accounts.length) return;
+    signer = provider.getSigner();
+    signerContract = new ethers.Contract(QDOG_ADDR, ABI, signer);
+    const [bal, mints] = await Promise.all([
+      provider.getBalance(accounts[0]),
+      readContract ? readContract.mintedCount(accounts[0]) : Promise.resolve(null)
+    ]);
+    $('wallet-eth').textContent = ethers.utils.formatEther(bal).slice(0, 8) + ' ETH';
+    if (mints !== null) {
+      $('wallet-mints').textContent = fmtInt(mints) + ' / 2';
+    }
+    $('wallet-net').textContent = 'Ethereum Mainnet';
+    const btn = $('connect-btn');
+    btn.textContent = short(accounts[0]);
+    btn.classList.add('connected');
+  } catch (e) { /* silent */ }
+}
+
+async function onConnectClick() {
+  const r = await connectWallet();
+  if (r) {
+    setStatus('mint-status', 'Wallet connected: <span class="mono">' + r.addr + '</span>', 'ok');
+    await refreshWallet();
+  }
+}
+
+/* ---------------- mint ---------------- */
+async function doMint() {
+  const status = 'mint-status';
+  const toRaw = $('mint-to').value.trim();
+  const input = $('mint-to');
+
+  if (!isHex32(toRaw)) {
+    input.classList.add('invalid');
+    setStatus(status, 'Enter a valid destination ID: 0x followed by 64 hex characters.', 'err');
+    return;
+  }
+  input.classList.remove('invalid');
+  if (toRaw === '0x' + '0'.repeat(64)) {
+    setStatus(status, 'The zero ID is not allowed (ZeroAddress).', 'err');
+    return;
+  }
+
+  if (!signerContract) {
+    const r = await connectWallet();
+    if (!r) return;
+    if (!r.ok) return;
+  }
+
+  const btn = $('mint-btn');
+  btn.disabled = true;
+  setStatus(status, 'Check your wallet and confirm the mint…');
+  try {
+    const tx = await signerContract.mint(toRaw, {
+      value: ethers.utils.parseEther(MINT_PRICE)
+    });
+    setStatus(status, 'Mint submitted — waiting for confirmation ' + txLink(tx.hash));
+    const receipt = await tx.wait();
+    if (receipt.status === 1) {
+      setStatus(status, 'Mint confirmed ✓ 100,000 QDOG credited to <span class="mono">' + short(toRaw) + '</span> — ' + txLink(tx.hash), 'ok');
+    } else {
+      setStatus(status, 'Mint transaction failed — ' + txLink(tx.hash), 'err');
+    }
+  } catch (e) {
+    setStatus(status, decodeTxError(e), 'err');
+  }
+  btn.disabled = false;
+  refreshStats();
+  refreshWallet();
+}
+
+/* ---------------- register ---------------- */
+function previewRegister() {
+  const pkRaw = $('reg-pk').value.trim();
+  const input = $('reg-pk');
+  const idBox = $('reg-id');
+  const checkBox = $('reg-check');
+
+  $('reg-copy').style.display = 'none';
+  $('reg-send-mint').style.display = 'none';
+
+  if (pkRaw === '') {
+    input.classList.remove('invalid');
+    idBox.textContent = 'enter a public key…';
+    checkBox.textContent = '—';
+    return null;
+  }
+  if (!isHex64B(pkRaw)) {
+    input.classList.add('invalid');
+    idBox.textContent = 'invalid key length';
+    checkBox.textContent = '✗ must be 0x + 128 hex chars (64 bytes)';
+    return null;
+  }
+  input.classList.remove('invalid');
+
+  const id = ethers.utils.keccak256(pkRaw);
+  const canon = pkCanonical(pkRaw);
+  idBox.textContent = id;
+  checkBox.textContent = canon
+    ? '✓ canonical (pkSeed and pkRoot top-aligned)'
+    : '✗ non-canonical — last 16 bytes of pkSeed and pkRoot must be 00';
+  if (canon) {
+    $('reg-copy').style.display = '';
+    $('reg-send-mint').style.display = '';
+  }
+  return { id, canon, pk: pkRaw.toLowerCase() };
+}
+
+async function doRegister() {
+  const status = 'register-status';
+  const info = previewRegister();
+  if (!info) {
+    setStatus(status, 'Enter a public key first.', 'err');
+    return;
+  }
+  if (!info.canon) {
+    setStatus(status, 'This key would be rejected on-chain: the verifier requires canonical keys (low 128 bits of pkSeed/pkRoot zero).', 'err');
+    return;
+  }
+
+  if (!signerContract) {
+    const r = await connectWallet();
+    if (!r) return;
+    if (!r.ok) return;
+  }
+
+  const btn = $('register-btn');
+  btn.disabled = true;
+  setStatus(status, 'Confirm the register transaction in your wallet…');
+  try {
+    const tx = await signerContract.register(info.pk);
+    setStatus(status, 'Register submitted — waiting for confirmation ' + txLink(tx.hash));
+    const receipt = await tx.wait();
+    if (receipt.status === 1) {
+      setStatus(status, 'Public key registered ✓ Your ID: <span class="mono">' + info.id + '</span> — ' + txLink(tx.hash), 'ok');
+      try {
+        localStorage.setItem('qdog_id', info.id);
+        localStorage.setItem('qdog_pk', info.pk);
+        $('mint-use-mine').style.display = '';
+      } catch (e) { /* storage unavailable */ }
+    } else {
+      setStatus(status, 'Register transaction failed — ' + txLink(tx.hash), 'err');
+    }
+  } catch (e) {
+    setStatus(status, decodeTxError(e), 'err');
+  }
+  btn.disabled = false;
+}
+
+/* ---------------- explorer ---------------- */
+async function lookupId() {
+  const status = 'ex-id-status';
+  const id = $('ex-id').value.trim();
+  if (!isHex32(id)) {
+    $('ex-id').classList.add('invalid');
+    setStatus(status, 'Enter a valid ID: 0x + 64 hex characters.', 'err');
+    return;
+  }
+  $('ex-id').classList.remove('invalid');
+  setStatus(status, 'Looking up…');
+  try {
+    const [bal, nonce, pk] = await Promise.all([
+      readContract.balanceOf(id),
+      readContract.nonces(id),
+      readContract.publicKeys(id)
+    ]);
+    const registered = pk && pk !== '0x';
+    setStatus(status,
+      '<strong>Balance:</strong> ' + fmtQdog(bal) + ' QDOG<br>' +
+      '<strong>Nonce:</strong> ' + fmtInt(nonce) + '<br>' +
+      '<strong>Key:</strong> ' + (registered
+        ? 'registered ✓ <span class="mono">' + short(pk) + '</span>'
+        : 'not registered'), 'ok');
+  } catch (e) {
+    setStatus(status, 'Lookup failed: ' + e.message, 'err');
+  }
+}
+
+async function lookupAddr() {
+  const status = 'ex-addr-status';
+  const addr = $('ex-addr').value.trim();
+  if (!isHex20(addr)) {
+    $('ex-addr').classList.add('invalid');
+    setStatus(status, 'Enter a valid address: 0x + 40 hex characters.', 'err');
+    return;
+  }
+  $('ex-addr').classList.remove('invalid');
+  setStatus(status, 'Looking up…');
+  try {
+    const mints = await readContract.mintedCount(addr);
+    setStatus(status, '<strong>Mints used:</strong> ' + fmtInt(mints) + ' / 2', 'ok');
+  } catch (e) {
+    setStatus(status, 'Lookup failed: ' + e.message, 'err');
+  }
+}
+
+/* ---------------- tabs ---------------- */
+const TAB_IDS = ['mint', 'register', 'explorer', 'contracts'];
+
+function activateTab(name, scroll) {
+  if (!TAB_IDS.includes(name)) return;
+  document.querySelectorAll('.tab-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tab === name);
+  });
+  document.querySelectorAll('.tab-panel').forEach((p) => {
+    p.classList.toggle('active', p.id === 'tab-' + name);
+  });
+  if (scroll) document.querySelector('.tabs-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    location.hash = btn.dataset.tab;
+    activateTab(btn.dataset.tab, false);
+  });
+});
+
+document.querySelectorAll('a.tab-link').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const name = (a.getAttribute('href') || '').slice(1);
+    if (TAB_IDS.includes(name)) {
+      e.preventDefault();
+      history.replaceState(null, '', '#' + name);
+      activateTab(name, false);
+      document.querySelector('.tabs-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+window.addEventListener('hashchange', () => {
+  activateTab(location.hash.slice(1), false);
+});
+
+/* ---------------- wiring ---------------- */
+$('connect-btn').addEventListener('click', onConnectClick);
+$('mint-btn').addEventListener('click', doMint);
+$('register-btn').addEventListener('click', doRegister);
+$('reg-pk').addEventListener('input', previewRegister);
+$('ex-id-btn').addEventListener('click', lookupId);
+$('ex-addr-btn').addEventListener('click', lookupAddr);
+
+$('reg-copy').addEventListener('click', () => {
+  const id = $('reg-id').textContent;
+  if (id.startsWith('0x')) navigator.clipboard.writeText(id).catch(() => {});
+});
+
+$('reg-send-mint').addEventListener('click', () => {
+  const id = $('reg-id').textContent;
+  if (id.startsWith('0x')) {
+    $('mint-to').value = id;
+    $('mint-to').classList.remove('invalid');
+    activateTab('mint', true);
+  }
+});
+
+$('mint-use-mine').addEventListener('click', () => {
+  const id = localStorage.getItem('qdog_id');
+  if (id) {
+    $('mint-to').value = id;
+    $('mint-to').classList.remove('invalid');
+  }
+});
+
+if (window.ethereum) {
+  window.ethereum.on('accountsChanged', () => refreshWallet());
+  window.ethereum.on('chainChanged', () => refreshWallet());
+}
+
+(async function init() {
+  activateTab(location.hash.slice(1) || 'mint', false);
+  try { localStorage.getItem('qdog_id') && ($('mint-use-mine').style.display = ''); } catch (e) {}
+  try {
+    await pickRPC();
+    await refreshStats();
+  } catch (e) {
+    $('stat-total-mints').textContent = 'RPC unreachable';
+    $('stat-mints-left').textContent = '—';
+    $('stat-supply').textContent = '—';
+  }
+  refreshWallet();
+})();
+</script>
+</body>
+</html>
