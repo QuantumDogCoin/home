@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A reader-friendly guide to QDOG: its post-quantum cryptography approach, identity model, ways to participate, transfers, and developer ideas.">
+<meta name="theme-color" content="#17241e">
+<title>QDOG — A Post-Quantum Field Guide</title>
+<style>
+:root{--bg:#f4f2eb;--paper:#fffefa;--ink:#1c2a23;--muted:#647169;--line:#dce1d9;--green:#2f6d4d;--green2:#e8f1e9;--gold:#bb8a3c;--gold2:#f7f0df;--red:#8a463f;--red2:#f7eae7;--nav:#17241e;--nav2:#25372e;--white:#fff;--shadow:0 12px 38px rgba(24,40,31,.07);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.72 var(--sans)}button,input{font:inherit}a{color:var(--green);text-underline-offset:3px}a:hover{color:#16492f}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d4a44e;outline-offset:3px}.progress{height:3px;position:fixed;z-index:99;inset:0 0 auto}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b58a42,#62a476)}
+.topbar{min-height:66px;position:sticky;top:0;z-index:50;background:rgba(23,36,30,.97);color:#edf3ed;display:flex;align-items:center;justify-content:space-between;padding:8px clamp(16px,3vw,42px);box-shadow:0 4px 20px rgba(0,0,0,.12);gap:14px}.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:750}.brandmark{width:32px;height:32px;border:1px solid #86a88f;border-radius:10px;display:grid;place-items:center;color:#e0c27f;font-weight:800}.brand small{display:block;color:#a8b9ad;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:8px}.top-actions button,.home-link,.mobile-menu{border:1px solid #51655a;background:#21342a;color:#f4f7f3;border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;font-size:12px}.top-actions button:hover,.home-link:hover,.mobile-menu:hover{background:#30493a;color:#fff}.top-actions .quiet{border-color:transparent;background:transparent;color:#c4d1c8}.mobile-menu{display:none}
+.layout{display:grid;grid-template-columns:245px minmax(0,820px) 205px;gap:30px;max-width:1430px;margin:0 auto;padding:28px 26px 70px}.sidebar{align-self:start;position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;background:var(--nav);border-radius:14px;padding:20px 15px;color:#d9e3db;box-shadow:var(--shadow)}.side-kicker{color:#9bb09e;font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;padding:0 10px 12px}.searchbox{padding:0 6px 16px}.searchbox input{width:100%;border:1px solid #465b4e;background:#203229;color:#fff;padding:9px 10px;border-radius:7px;font-size:12px}.searchbox input::placeholder{color:#a9b9ae}.nav-group{margin:8px 0 15px}.nav-label{padding:7px 10px 5px;color:#90a498;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:750}.nav-link{display:block;padding:7px 10px;margin:2px 0;color:#cbd8cf;text-decoration:none;border-radius:7px;font-size:12px;line-height:1.45}.nav-link:hover,.nav-link.active{background:#2d4c3a;color:#fff}.side-home{display:block;margin:12px 6px 0;padding:11px;border:1px solid #51655a;border-radius:8px;color:#f3f6f2;text-decoration:none;font-size:12px}.side-home:hover{background:#253b30;color:#fff}.side-note{border-top:1px solid #35483d;margin:16px 6px 0;padding:12px 5px 0;color:#aebdb2;font-size:11px;line-height:1.6}
+main{min-width:0}.article{background:var(--paper);border:1px solid #e7e7df;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.hero{padding:48px clamp(24px,5vw,58px) 36px;background:radial-gradient(ellipse at 90% 0%,rgba(191,153,80,.15),transparent 36%),linear-gradient(135deg,#fffefa,#f9f8f1);border-bottom:1px solid var(--line)}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--green);font-size:10px;font-weight:800}.eyebrow:before{content:"";width:22px;height:2px;background:var(--gold)}h1{font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-.055em;margin:17px 0 13px;color:#183124}.hero-lead{font-size:19px;color:#4e5c53;max-width:700px;margin:0}.hero-note{font-size:12px;color:var(--muted);margin-top:14px}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid #d8e0d7;background:#f7faf6;border-radius:999px;padding:5px 11px;font-size:11px;color:#365b43;font-weight:650}.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.hero-cta a{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:10px 14px;text-decoration:none;font-size:13px;font-weight:700}.cta-primary{background:#285f40;color:#fff!important}.cta-primary:hover{background:#1e4a31}.cta-secondary{border:1px solid #cad7ca;color:#30543a}.content{padding:10px clamp(24px,5vw,58px) 54px}.chapter{padding:34px 0;border-bottom:1px solid var(--line);scroll-margin-top:82px}.chapter:last-child{border-bottom:0}.chapter-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:800;margin-bottom:6px}.chapter h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.025em;margin:0 0 15px;color:#1e392a}.chapter h3{font-size:17px;margin:24px 0 7px;color:#294934}.chapter p{margin:9px 0 13px}.chapter ul,.chapter ol{padding-left:22px;margin:9px 0 15px}.chapter li{padding-left:3px;margin:7px 0}.lede{font-size:17px;color:#405148}.callout{border:1px solid #d5e3d7;background:var(--green2);border-left:4px solid var(--green);padding:14px 16px;border-radius:9px;margin:18px 0;color:#284b35}.callout strong{color:#1c3c28}.callout.warn{background:var(--gold2);border-color:#eadbb6;border-left-color:var(--gold);color:#57482a}.callout.risk{background:var(--red2);border-color:#ecd0ca;border-left-color:var(--red);color:#5b3430}.callout p:last-child{margin-bottom:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.card{background:#fff;border:1px solid #e3e8e0;border-radius:10px;padding:15px}.card h3{margin:0 0 5px;font-size:15px}.card p{font-size:13px;color:#536057;margin:4px 0}.step{display:grid;grid-template-columns:28px 1fr;gap:12px;margin:15px 0}.stepnum{height:27px;width:27px;border-radius:50%;display:grid;place-items:center;background:#e8f0e8;color:var(--green);font-size:11px;font-weight:800}.step-body h3{margin:0 0 5px;font-size:15px}.step-body p{margin:4px 0}.chapter code{font: .9em var(--mono);background:#edf0e9;border-radius:4px;padding:1px 4px}.faq{border-top:1px solid var(--line);padding:13px 0}.faq:first-of-type{border-top:0}.faq h3{margin:0 0 5px;font-size:15px}.faq p{margin:4px 0}.reference-list{padding-left:24px}.reference-list li{padding:4px 0 7px}.reference-list a{overflow-wrap:anywhere}.footer{padding:18px 28px;border-top:1px solid var(--line);color:#718076;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.rail{position:sticky;top:88px;align-self:start}.rail-card{background:#fffefa;border:1px solid #e4e5dc;border-radius:12px;padding:15px;margin-bottom:13px;box-shadow:var(--shadow)}.rail-title{font-size:10px;color:#89948c;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:8px}.rail-card p{font-size:12px;margin:5px 0;color:#536057;line-height:1.55}.rail-progress{height:5px;background:#e7ebe5;border-radius:8px;overflow:hidden;margin:9px 0}.rail-progress span{height:100%;width:0;background:var(--green);display:block}.external-links{display:grid;gap:7px}.external-links a{text-decoration:none;border-bottom:1px solid #edf0ea;padding:3px 0;font-size:11px}.hidden-by-search{display:none!important}.empty-search{display:none;background:var(--gold2);padding:14px;border-radius:8px;color:#5c4d2b;margin:16px 0}.empty-search.show{display:block}.to-top{display:inline-block;margin-top:8px;font-size:11px}
+body.lang-zh .en{display:none!important}body.lang-en .zh{display:none!important}
+@media(max-width:1180px){.layout{grid-template-columns:230px minmax(0,820px);max-width:1100px}.rail{display:none}}
+@media(max-width:780px){.topbar{min-height:58px}.brand small{display:none}.mobile-menu{display:block}.home-link{display:none}.layout{display:block;padding:14px 12px 40px}.sidebar{display:none;position:fixed;top:64px;left:12px;right:12px;z-index:45;max-height:calc(100vh - 82px);border:1px solid #415449}.sidebar.open{display:block}.article{border-radius:12px}.hero{padding:34px 22px 26px}.content{padding:6px 22px 40px}.cards{grid-template-columns:1fr}.footer{padding:15px 22px}.chapter{padding:27px 0}.top-actions button{padding:7px 9px;font-size:11px}}
+@media print{body{background:#fff;font-size:11pt}.topbar,.sidebar,.rail,.progress,.mobile-menu,.hero-cta{display:none!important}.layout{display:block;padding:0;max-width:none}.article{box-shadow:none;border:0}.hero{padding:25px;border-bottom:1px solid #aaa}.content{padding:0 25px}.chapter{break-inside:avoid;padding:20px 0}.footer{padding:15px 25px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="QDOG Field Guide"><span class="brandmark">Q</span><span>QDOG<small><span class="en">A post-quantum field guide</span><span class="zh">后量子探索指南</span></small></span></a>
+  <div class="top-actions">
+    <button class="mobile-menu" id="menuToggle" type="button"><span class="en">Contents</span><span class="zh">目录</span></button>
+    <a class="home-link" href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">Visit QDOG Home ↗</span><span class="zh">访问 QDOG 首页 ↗</span></a>
+    <button class="quiet" id="printButton" type="button"><span class="en">Print</span><span class="zh">打印</span></button>
+    <button id="languageToggle" type="button" aria-label="Switch language"><span class="en">Chinese</span><span class="zh">切换到英文</span></button>
+  </div>
+</header>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar" aria-label="Guide navigation">
+    <div class="side-kicker"><span class="en">A reader's guide</span><span class="zh">读者指南</span></div>
+    <div class="searchbox"><input id="searchInput" type="search" placeholder="Search this guide" aria-label="Search this guide"></div>
+    <nav id="toc">
+      <div class="nav-group"><div class="nav-label"><span class="en">Discover</span><span class="zh">认识 QDOG</span></div>
+        <a class="nav-link" href="#intro"><span class="en">01 · Meet QDOG</span><span class="zh">01 · 认识 QDOG</span></a>
+        <a class="nav-link" href="#quantum"><span class="en">02 · The quantum question</span><span class="zh">02 · 后量子探索</span></a>
+        <a class="nav-link" href="#identity"><span class="en">03 · A different kind of identity</span><span class="zh">03 · 不同的身份方式</span></a>
+      </div>
+      <div class="nav-group"><div class="nav-label"><span class="en">Take part</span><span class="zh">开始体验</span></div>
+        <a class="nav-link" href="#start"><span class="en">04 · Getting started</span><span class="zh">04 · 入门步骤</span></a>
+        <a class="nav-link" href="#transfer"><span class="en">05 · Send QDOG</span><span class="zh">05 · 转出 QDOG</span></a>
+        <a class="nav-link" href="#play"><span class="en">06 · Ways to explore</span><span class="zh">06 · 参与与玩法</span></a>
+      </div>
+      <div class="nav-group"><div class="nav-label"><span class="en">Build & learn</span><span class="zh">开发与了解</span></div>
+        <a class="nav-link" href="#builders"><span class="en">07 · For developers</span><span class="zh">07 · 开发者入门</span></a>
+        <a class="nav-link" href="#safety"><span class="en">08 · Safety and honest limits</span><span class="zh">08 · 安全与边界</span></a>
+        <a class="nav-link" href="#faq"><span class="en">09 · FAQ & sources</span><span class="zh">09 · 常见问题与资料</span></a>
+      </div>
+    </nav>
+    <a class="side-home" href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">Open the QDOG homepage ↗</span><span class="zh">打开 QDOG 项目首页 ↗</span></a>
+    <div class="side-note"><span class="en">A friendly guide to an experimental project. Not investment advice or a promise of future performance.</span><span class="zh">这是一个实验性项目的入门介绍，不构成投资建议，也不承诺未来表现。</span></div>
+  </aside>
+  <main>
+    <article class="article">
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="eyebrow"><span class="en">Ethereum · Digital identity · Post-quantum exploration</span><span class="zh">以太坊 · 数字身份 · 后量子探索</span></div>
+        <h1 id="pageTitle">QDOG</h1>
+        <p class="hero-lead"><span class="en">A token project exploring a new question: what could digital assets look like when spending is authorized by a hash-based, post-quantum signature?</span><span class="zh">一个探索新问题的代币项目：如果数字资产的支出由基于哈希的后量子签名授权，它会是什么样子？</span></p>
+        <p class="hero-note"><span class="en">C13 hash-based signatures bring a post-quantum research direction into a hands-on Ethereum token experiment.</span><span class="zh">通过 C13 哈希签名，将后量子研究方向带入可亲自体验的以太坊代币实验。</span></p>
+        <div class="pills"><span class="pill"><span class="en">Ethereum project</span><span class="zh">以太坊项目</span></span><span class="pill"><span class="en">C13 hash-based signatures</span><span class="zh">C13 哈希签名</span></span><span class="pill"><span class="en">Identity-based balances</span><span class="zh">身份 ID 记账</span></span><span class="pill"><span class="en">Experimental</span><span class="zh">实验性项目</span></span></div>
+        <div class="hero-cta"><a class="cta-primary" href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">Explore the QDOG homepage ↗</span><span class="zh">前往 QDOG 项目首页 ↗</span></a><a class="cta-secondary" href="#start"><span class="en">Read the quick start</span><span class="zh">查看入门步骤</span></a></div>
+      </section>
+      <div class="content">
+        <div class="empty-search" id="emptySearch"><span class="en">No matching section was found.</span><span class="zh">没有找到匹配的章节。</span></div>
+        <section class="chapter" id="intro">
+          <div class="chapter-kicker"><span class="en">01 · The idea</span><span class="zh">01 · 项目理念</span></div>
+          <h2><span class="en">Meet QDOG</span><span class="zh">认识 QDOG</span></h2>
+          <p class="lede"><span class="en">QDOG is an Ethereum token experiment built around a simple distinction: your Ethereum wallet helps you use the network, while a separate C13 identity is used to authorize QDOG spending.</span><span class="zh">QDOG 是一个以太坊代币实验项目，核心区别很简单：以太坊钱包帮助你使用网络，而另一套 C13 身份用于授权 QDOG 支出。</span></p>
+          <p><span class="en">That makes QDOG more than a familiar ticker. It is a chance to explore how token ownership, digital identity, and emerging cryptographic ideas might fit together. The project is early and experimental, so the best way to approach it is with curiosity, care, and small test steps.</span><span class="zh">因此，QDOG 不只是一个熟悉的代币名称。它也让人们可以探索代币持有、数字身份与新兴密码学如何结合。项目仍处于实验阶段，适合带着好奇心谨慎了解，并从小额测试开始。</span></p>
+          <div class="cards">
+            <div class="card"><h3><span class="en">A different authorization idea</span><span class="zh">不同的支出授权方式</span></h3><p><span class="en">QDOG uses C13 signatures for its identity-based spending model, rather than treating an ordinary wallet signature as the whole story.</span><span class="zh">QDOG 在身份记账模式中使用 C13 签名，而不是把普通钱包签名当作全部授权机制。</span></p></div>
+            <div class="card"><h3><span class="en">An open experiment</span><span class="zh">开放探索的实验</span></h3><p><span class="en">Users can learn by trying the identity and transfer flow; builders can explore tools and interfaces around it.</span><span class="zh">用户可以通过身份创建和转账流程了解其运作；开发者也可以围绕它探索工具和界面。</span></p></div>
+          </div>
+          <div class="callout"><strong><span class="en">Start with the official project page.</span><span class="zh">从项目官方首页开始了解。</span></strong><p><span class="en">Use the homepage to find the current app, project information, and any notices about availability. Interface details can change over time.</span><span class="zh">可通过首页查找当前应用、项目信息和功能开放情况。网页界面和可用功能可能随时间变化。</span> <a href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">Go to QDOG Home ↗</span><span class="zh">访问 QDOG 首页 ↗</span></a></p></div>
+        </section>
+
+        <section class="chapter" id="quantum">
+          <div class="chapter-kicker"><span class="en">02 · Why post-quantum?</span><span class="zh">02 · 为什么关注后量子？</span></div>
+          <h2><span class="en">A forward-looking cryptography question</span><span class="zh">面向未来的密码学问题</span></h2>
+          <p><span class="en">Many digital systems rely on public-key cryptography. A sufficiently capable future quantum computer could threaten some widely used public-key methods. Researchers are therefore developing post-quantum approaches designed to rely on different mathematical problems.</span><span class="zh">许多数字系统依赖公钥密码学。未来如果出现足够强大的量子计算机，一些广泛使用的公钥方法可能面临风险。因此，研究者正在探索依赖不同数学难题的后量子方案。</span></p>
+          <p><span class="en">QDOG explores a hash-based signature approach through its C13 implementation. Hash-based signatures are an active area of post-quantum cryptography research. The project’s aim is to experiment with this direction in an on-chain token setting.</span><span class="zh">QDOG 通过 C13 实现探索基于哈希的签名方案。哈希签名是后量子密码学的重要研究方向之一；QDOG 的目标是在链上代币场景中尝试这一方向。</span></p>
+          <div class="callout warn"><strong><span class="en">“Post-quantum” is a design direction, not a guarantee.</span><span class="zh">“后量子”是一种设计方向，不是安全保证。</span></strong><p><span class="en">C13 is a custom research implementation. QDOG should not be described as proven quantum-proof, independently audited, or certified to a NIST post-quantum standard. The code and cryptographic design need independent review.</span><span class="zh">C13 是定制的研究型实现。不能据此宣称 QDOG 已被证明绝对抗量子、通过独立审计，或获得 NIST 后量子标准认证。相关代码和密码学设计仍需要独立审查。</span></p></div>
+          <p><span class="en">The honest story is also the stronger story: QDOG is a live experiment in applying post-quantum ideas, not a promise that every future threat has already been solved.</span><span class="zh">更准确的介绍也更有说服力：QDOG 是一次将后量子理念用于实际代币场景的探索，而不是宣称所有未来威胁都已解决。</span></p>
+        </section>
+
+        <section class="chapter" id="identity">
+          <div class="chapter-kicker"><span class="en">03 · How ownership is represented</span><span class="zh">03 · QDOG 如何表示持有身份</span></div>
+          <h2><span class="en">A token balance tied to a C13 identity</span><span class="zh">余额关联到 C13 身份</span></h2>
+          <p><span class="en">In many tokens, balances are organized around Ethereum addresses. QDOG takes a different route: a C13 public key corresponds to an identity ID, and QDOG balances are associated with that identity.</span><span class="zh">许多代币按照以太坊地址记录余额。QDOG 采用不同方式：C13 公钥对应一个身份 ID，QDOG 余额关联到该身份。</span></p>
+          <div class="cards">
+            <div class="card"><h3><span class="en">C13 identity</span><span class="zh">C13 身份</span></h3><p><span class="en">Used to create the authorization that allows QDOG to move from your identity.</span><span class="zh">用于生成授权，允许 QDOG 从你的身份下转出。</span></p></div>
+            <div class="card"><h3><span class="en">Ethereum wallet</span><span class="zh">以太坊钱包</span></h3><p><span class="en">Connects to Ethereum, submits transactions, and pays network fees. It does not replace the C13 spending signature.</span><span class="zh">用于连接以太坊、提交交易并支付网络费用，不能替代 C13 支出签名。</span></p></div>
+          </div>
+          <p><span class="en">A useful way to remember it: the C13 identity authorizes the token action; the Ethereum wallet carries that action to the network. Keep both roles clear, and never confuse a public identity ID with secret recovery material.</span><span class="zh">可以这样理解：C13 身份负责授权代币操作，以太坊钱包负责把操作提交到网络。请区分这两种角色，也不要把公开的身份 ID 和秘密恢复材料混为一谈。</span></p>
+        </section>
+
+        <section class="chapter" id="start">
+          <div class="chapter-kicker"><span class="en">04 · Your first steps</span><span class="zh">04 · 开始体验</span></div>
+          <h2><span class="en">Getting started, carefully</span><span class="zh">谨慎开始体验</span></h2>
+          <p><span class="en">The project homepage is the best place to see the current app and its instructions. The local QDOG key page supplied with this guide can generate or restore a C13 identity and includes the local signing-and-send flow.</span><span class="zh">项目首页是查看当前应用和操作说明的首选入口。与本指南配套的本地 QDOG 密钥页面可以生成或恢复 C13 身份，也包含本地签名并发送的转账流程。</span></p>
+          <div class="step"><div class="stepnum">1</div><div class="step-body"><h3><span class="en">Create or restore a C13 identity</span><span class="zh">创建或恢复 C13 身份</span></h3><p><span class="en">Use the local key page to create a new identity or restore one you already control. If you restore a recovery phrase, make sure you understand where it is entered and what the page does with it.</span><span class="zh">使用本地密钥页面创建新身份，或恢复你已掌握的身份。如果导入恢复短语，请先确认输入位置可信，并了解页面如何处理它。</span></p></div></div>
+          <div class="step"><div class="stepnum">2</div><div class="step-body"><h3><span class="en">Back up the recovery material</span><span class="zh">备份恢复材料</span></h3><p><span class="en">Write it down and keep it offline in a place you control. Never send it to anyone, paste it into chat, or reuse the seed phrase from your everyday Ethereum wallet.</span><span class="zh">将恢复材料抄写下来并离线保存在自己掌控的位置。不要发送给任何人、粘贴到聊天窗口，也不要复用日常以太坊钱包的助记词。</span></p></div></div>
+          <div class="step"><div class="stepnum">3</div><div class="step-body"><h3><span class="en">Connect an Ethereum wallet</span><span class="zh">连接以太坊钱包</span></h3><p><span class="en">Use a wallet to connect to Ethereum and approve the transaction that registers your public identity information. Review the wallet prompt before confirming.</span><span class="zh">使用钱包连接以太坊，并确认用于登记公开身份信息的交易。提交前仔细检查钱包弹窗。</span></p></div></div>
+          <div class="step"><div class="stepnum">4</div><div class="step-body"><h3><span class="en">Explore the current token options</span><span class="zh">查看当前代币功能</span></h3><p><span class="en">If minting or other actions are available, follow the current official page and check the displayed costs and limits. Do not rely on old screenshots or third-party instructions for changing app details.</span><span class="zh">如果当前开放铸造或其他操作，请按官方页面显示的步骤进行，并核对费用与限制。网页功能可能变化，不要仅依据旧截图或第三方说明操作。</span></p></div></div>
+          <div class="callout risk"><strong><span class="en">Check the destination identity before receiving tokens.</span><span class="zh">接收代币前核对身份信息。</span></strong><p><span class="en">QDOG uses identity-based balances, not an ordinary Ethereum address balance. Confirm that the identity belongs to you before relying on a transfer or mint.</span><span class="zh">QDOG 按身份记账，而不是按普通以太坊地址记账。无论接收转账还是铸造，都要确认填写的身份属于自己。</span></p></div>
+          <p><a href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">Open the QDOG homepage for current instructions ↗</span><span class="zh">前往 QDOG 首页查看当前操作说明 ↗</span></a></p>
+        </section>
+
+        <section class="chapter" id="transfer">
+          <div class="chapter-kicker"><span class="en">05 · Sending QDOG</span><span class="zh">05 · 转出 QDOG</span></div>
+          <h2><span class="en">Local signing, wallet submission</span><span class="zh">本地签名，钱包提交</span></h2>
+          <p class="lede"><span class="en">The local QDOG page supports “Sign locally and send.” The C13 authorization is made in the browser; the connected Ethereum wallet then asks you to approve and submit the network transaction.</span><span class="zh">本地 QDOG 页面支持“本地签名并发送”。C13 授权在浏览器中生成；之后由连接的以太坊钱包请求你确认并提交链上交易。</span></p>
+          <div class="callout"><strong><span class="en">The hosted homepage and local companion are different interfaces.</span><span class="zh">托管首页与本地配套页面是两个不同界面。</span></strong><p><span class="en">The hosted homepage currently displays a transfer-unavailable notice. That notice refers to its own interface; the separate local companion page includes the “Sign locally and send” flow described here. Availability can change, so check the <a href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener">official homepage</a> for its current status.</span><span class="zh">目前托管首页显示转账暂不可用的提示。该提示针对托管网页自身；单独的本地配套页面包含本章所述的“本地签名并发送”流程。功能状态可能变化，请通过<a href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener">项目官方首页</a>查看最新情况。</span></p></div>
+          <div class="step"><div class="stepnum">1</div><div class="step-body"><h3><span class="en">Load the source identity</span><span class="zh">载入转出身份</span></h3><p><span class="en">In the transfer area, load or restore the C13 recovery material for the identity that holds the QDOG. Confirm that you have a safe offline backup.</span><span class="zh">在转账区域载入或恢复持有 QDOG 的 C13 身份恢复材料，并确认已经安全离线备份。</span></p></div></div>
+          <div class="step"><div class="stepnum">2</div><div class="step-body"><h3><span class="en">Enter and review the transfer</span><span class="zh">填写并核对转账信息</span></h3><p><span class="en">Enter the sending identity, recipient identity, and amount. Review the preview carefully. It checks the relevant on-chain identity and balance information before you sign.</span><span class="zh">填写转出身份、接收身份和金额，并仔细检查预览。页面会在签名前核对相关链上身份与余额信息。</span></p></div></div>
+          <div class="step"><div class="stepnum">3</div><div class="step-body"><h3><span class="en">Sign in the browser</span><span class="zh">在浏览器中签名</span></h3><p><span class="en">Choose “Sign locally and send.” The page creates the C13 signature locally. Your recovery phrase is not the Ethereum transaction approval.</span><span class="zh">点击“本地签名并发送”。页面会在本地生成 C13 签名。恢复短语本身不是以太坊交易确认。</span></p></div></div>
+          <div class="step"><div class="stepnum">4</div><div class="step-body"><h3><span class="en">Review the wallet prompt</span><span class="zh">检查钱包确认信息</span></h3><p><span class="en">The connected Ethereum wallet submits the transaction and pays the network fee. Check that the network and transaction details are expected before confirming.</span><span class="zh">连接的以太坊钱包负责提交交易并支付网络费用。确认前检查网络和交易详情是否符合预期。</span></p></div></div>
+          <div class="step"><div class="stepnum">5</div><div class="step-body"><h3><span class="en">Wait for confirmation</span><span class="zh">等待交易确认</span></h3><p><span class="en">After the wallet reports success, wait for the network confirmation and check the resulting identity balances using the project’s current tools.</span><span class="zh">钱包提示成功后，等待链上确认，并使用项目当前提供的工具检查身份余额变化。</span></p></div></div>
+          <div class="callout warn"><strong><span class="en">Local signing still depends on a trustworthy device and file.</span><span class="zh">本地签名仍依赖可信设备和文件。</span></strong><p><span class="en">“Local” means the signature is created in your browser rather than by a remote signing service. It does not protect you from malware, malicious browser extensions, a modified HTML file, or someone watching your screen.</span><span class="zh">“本地”表示签名在浏览器中生成，而不是交给远程签名服务；但它不能防范恶意软件、恶意浏览器扩展、被篡改的 HTML 文件或旁观者窥屏。</span></p></div>
+          <p><a href="./QDOG-local-keygen.html"><span class="en">Open the local QDOG key and transfer page ↗</span><span class="zh">打开本地 QDOG 密钥与转账页面 ↗</span></a> <span class="small muted"><span class="en">Keep the companion file beside this guide.</span><span class="zh">请将配套文件与本指南放在同一文件夹。</span></span></p>
+        </section>
+
+        <section class="chapter" id="play">
+          <div class="chapter-kicker"><span class="en">06 · Ways to explore</span><span class="zh">06 · 参与方式与玩法</span></div>
+          <h2><span class="en">Make the project your learning ground</span><span class="zh">把项目当作探索与学习的起点</span></h2>
+          <p><span class="en">QDOG is best approached as a hands-on experiment. Start with the parts that interest you; do not treat any activity as a promise of profit or future token value.</span><span class="zh">更适合把 QDOG 当作亲手体验的实验项目。可以从感兴趣的部分开始，但任何玩法都不代表收益承诺或未来币价保证。</span></p>
+          <div class="cards">
+            <div class="card"><h3><span class="en">Create an identity</span><span class="zh">创建自己的身份</span></h3><p><span class="en">Learn how a C13 identity differs from an Ethereum wallet and practice securing recovery material.</span><span class="zh">了解 C13 身份与以太坊钱包的区别，并练习安全保管恢复材料。</span></p></div>
+            <div class="card"><h3><span class="en">Try the token flow</span><span class="zh">体验代币流程</span></h3><p><span class="en">Explore the options currently offered on the homepage, then test receiving or sending only after checking the identity details.</span><span class="zh">了解首页当前开放的功能；在核对身份信息后，再谨慎测试接收或转出流程。</span></p></div>
+            <div class="card"><h3><span class="en">Learn the cryptography story</span><span class="zh">学习密码学思路</span></h3><p><span class="en">Compare the goals of hash-based signatures with other post-quantum approaches. Keep the distinction between a research idea and a proven security claim.</span><span class="zh">比较哈希签名与其他后量子方案的设计目标，并区分研究方向与已经证明的安全结论。</span></p></div>
+            <div class="card"><h3><span class="en">Build useful tools</span><span class="zh">开发实用工具</span></h3><p><span class="en">Prototype identity explorers, educational demos, transaction explainers, or community tools that make the system easier to understand.</span><span class="zh">尝试制作身份查询工具、教学演示、交易说明器或社区工具，让系统更容易理解和使用。</span></p></div>
+          </div>
+          <h3><span class="en">What about trading?</span><span class="zh">可以交易吗？</span></h3>
+          <p><span class="en">QDOG’s identity-based balances do not behave like an ordinary address-based ERC-20 balance. Do not assume standard decentralized-exchange apps can support it directly. Check the official page for current options; any separate swap or wrapper would be its own additional project.</span><span class="zh">QDOG 的身份记账方式不同于普通按地址记账的 ERC-20 代币。不要默认常见去中心化交易应用可以直接支持它。请查看官方页面了解当前选项；另行开发的兑换池或包装方案属于独立项目。</span></p>
+        </section>
+
+        <section class="chapter" id="builders">
+          <div class="chapter-kicker"><span class="en">07 · For developers</span><span class="zh">07 · 开发者入门</span></div>
+          <h2><span class="en">Build around identity, not assumptions</span><span class="zh">围绕身份构建，不要想当然</span></h2>
+          <p><span class="en">QDOG offers an interesting playground for developers interested in wallet UX, post-quantum cryptography, and alternative token interfaces. Its defining product choice is that a C13 identity—not an ordinary Ethereum address—is the key to a QDOG balance.</span><span class="zh">对于关注钱包体验、后量子密码学和新型代币界面的开发者，QDOG 提供了一个有意思的实验场景。它最重要的产品选择是：余额关联到 C13 身份，而不是普通以太坊地址。</span></p>
+          <div class="cards">
+            <div class="card"><h3><span class="en">Good starter projects</span><span class="zh">适合入门的项目</span></h3><p><span class="en">Build a clearer onboarding guide, identity backup UX, read-only balance viewer, transaction explainer, or test environment for experimenting with transfers.</span><span class="zh">可以从更清晰的入门说明、身份备份体验、只读余额查看器、交易解释工具或转账测试环境开始。</span></p></div>
+            <div class="card"><h3><span class="en">Integration mindset</span><span class="zh">集成思路</span></h3><p><span class="en">Treat the C13 signer and Ethereum transaction wallet as separate components. Design the interface to show which identity is authorizing and which wallet is submitting.</span><span class="zh">将 C13 签名器与以太坊交易钱包视为两个独立组件。界面应清楚显示由哪个身份授权，以及由哪个钱包提交交易。</span></p></div>
+          </div>
+          <p><span class="en">Before connecting a new app, verify the project’s current instructions and source, understand exactly what the user is authorizing, and test with negligible value. QDOG should not be dropped into an ERC-20 integration by changing only a token address; identity-based accounting requires compatible product design.</span><span class="zh">接入新应用前，应核对项目当前说明和源码，弄清用户实际授权的内容，并先用可忽略的金额测试。QDOG 不能只靠替换代币地址就接入 ERC-20 工具；身份记账需要相应的产品与技术设计。</span></p>
+          <div class="callout"><strong><span class="en">A useful developer question</span><span class="zh">一个值得思考的开发问题</span></strong><p><span class="en">How can a familiar wallet experience explain a second cryptographic identity clearly, without making recovery, authorization, or fees confusing?</span><span class="zh">如何让熟悉的钱包体验清楚呈现第二种密码学身份，同时不让恢复、授权和费用变得难以理解？</span></p></div>
+          <p><a href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">Start from the official QDOG homepage ↗</span><span class="zh">从 QDOG 官方首页开始 ↗</span></a></p>
+        </section>
+
+        <section class="chapter" id="safety">
+          <div class="chapter-kicker"><span class="en">08 · Responsible use</span><span class="zh">08 · 负责任地使用</span></div>
+          <h2><span class="en">What to know before you try it</span><span class="zh">体验前需要了解的事</span></h2>
+          <ul>
+            <li><span class="en"><strong>Experimental cryptography:</strong> C13 is a custom research implementation, not a guarantee that QDOG is immune to every quantum or classical attack.</span><span class="zh"><strong>密码学仍属实验性质：</strong>C13 是定制研究型实现，不保证 QDOG 能抵御所有量子或经典攻击。</span></li>
+            <li><span class="en"><strong>No independent audit claim:</strong> do not confuse visible source code or a working demo with a completed security review.</span><span class="zh"><strong>不要误认为已通过独立审计：</strong>源码可见或演示可用，都不等于已经完成安全审查。</span></li>
+            <li><span class="en"><strong>Recovery phrase safety:</strong> whoever gets the C13 recovery material may be able to act as that identity. Keep it private and offline.</span><span class="zh"><strong>保护恢复短语：</strong>拿到 C13 恢复材料的人可能能够代表该身份操作。请严格保密并离线保存。</span></li>
+            <li><span class="en"><strong>Transaction review:</strong> the Ethereum wallet handles the network transaction, but you must still check its network and confirmation screen.</span><span class="zh"><strong>检查交易确认：</strong>以太坊钱包负责链上交易，但仍需要你核对网络和确认窗口。</span></li>
+            <li><span class="en"><strong>Token risk:</strong> availability, liquidity, and market value can change. Never use funds you cannot afford to lose.</span><span class="zh"><strong>代币风险：</strong>功能开放情况、流动性和市场价值都可能变化。不要投入无法承受损失的资金。</span></li>
+          </ul>
+          <div class="callout risk"><strong><span class="en">A balanced description of QDOG</span><span class="zh">对 QDOG 的准确描述</span></strong><p><span class="en">QDOG is an Ethereum token project experimenting with a C13 hash-based signature design and identity-based balances. It explores a post-quantum direction; it is not proven quantum-proof, not a NIST-certified implementation, and not a substitute for independent security review.</span><span class="zh">QDOG 是一个以太坊代币项目，正在尝试 C13 哈希签名设计和身份记账模式，并探索后量子方向；但它尚未被证明绝对抗量子，也不是 NIST 认证实现，不能替代独立安全审查。</span></p></div>
+        </section>
+
+        <section class="chapter" id="faq">
+          <div class="chapter-kicker"><span class="en">09 · Quick answers</span><span class="zh">09 · 常见问题</span></div>
+          <h2><span class="en">FAQ</span><span class="zh">常见问题</span></h2>
+          <div class="faq"><h3><span class="en">Is QDOG quantum-proof?</span><span class="zh">QDOG 是绝对抗量子的吗？</span></h3><p><span class="en">No one should make that guarantee. QDOG explores a hash-based post-quantum approach through a custom C13 implementation, but it has not been proven immune to all attacks or independently certified.</span><span class="zh">不应作出这种保证。QDOG 通过定制 C13 实现探索哈希签名的后量子方向，但这不代表已证明它能抵御所有攻击或获得独立认证。</span></p></div>
+          <div class="faq"><h3><span class="en">Can an ordinary Ethereum wallet send QDOG?</span><span class="zh">普通以太坊钱包能转出 QDOG 吗？</span></h3><p><span class="en">The wallet can submit the network transaction and pay fees. The QDOG authorization is created separately by the compatible C13 signer. The supplied local page combines these steps in its “Sign locally and send” flow.</span><span class="zh">钱包可以提交链上交易并支付费用；QDOG 授权则由兼容的 C13 签名器另行生成。配套本地页面将两步整合在“本地签名并发送”流程中。</span></p></div>
+          <div class="faq"><h3><span class="en">Is QDOG a standard ERC-20 token?</span><span class="zh">QDOG 是标准 ERC-20 代币吗？</span></h3><p><span class="en">No. Its identity-based balance model differs from the address-based model expected by ordinary ERC-20 tools.</span><span class="zh">不是。它按身份记账，与普通 ERC-20 工具所使用的地址记账方式不同。</span></p></div>
+          <div class="faq"><h3><span class="en">Can I trade it on a major exchange or DEX?</span><span class="zh">我能在大型交易所或去中心化交易所交易它吗？</span></h3><p><span class="en">Do not assume so. Check the official homepage for current options. A separate exchange integration or swap would require additional compatible infrastructure.</span><span class="zh">不要默认可以。请查看官方首页了解当前选项。若要接入交易所或开发兑换功能，还需要额外的兼容基础设施。</span></p></div>
+          <div class="faq"><h3><span class="en">Where should I begin?</span><span class="zh">我应该从哪里开始？</span></h3><p><span class="en">Visit the project homepage for the current app and instructions, then use this guide to understand the identity, transfer, and safety concepts.</span><span class="zh">先访问项目首页查看当前应用和说明，再通过本指南了解身份、转账与安全要点。</span></p></div>
+          <h3><span class="en">Further reading</span><span class="zh">延伸阅读</span></h3>
+          <ol class="reference-list">
+            <li><a href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">QDOG project homepage</span><span class="zh">QDOG 项目首页</span></a> — <span class="en">current project entry point and app information.</span><span class="zh">当前项目入口与应用信息。</span></li>
+            <li><a href="https://github.com/nconsigny/SPHINCS-" target="_blank" rel="noopener"><span class="en">SPHINCs- upstream research repository</span><span class="zh">SPHINCs- 上游研究仓库</span></a> — <span class="en">background on the research implementation and its limitations.</span><span class="zh">研究型实现及其局限的背景资料。</span></li>
+            <li><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener"><span class="en">NIST FIPS 205</span><span class="zh">NIST FIPS 205</span></a> — <span class="en">the standardized SLH-DSA signature standard; it is not a certification of QDOG or C13.</span><span class="zh">标准化的 SLH-DSA 签名标准；它并不代表 QDOG 或 C13 已获认证。</span></li>
+          </ol>
+          <div class="hero-cta"><a class="cta-primary" href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">Visit QDOG Home ↗</span><span class="zh">访问 QDOG 首页 ↗</span></a></div>
+        </section>
+      </div>
+      <footer class="footer"><span><span class="en">QDOG Field Guide · English default · Reader edition</span><span class="zh">QDOG 入门指南 · 默认英文 · 用户版</span></span><span><span class="en">Educational information · Not investment advice · Check the current official page</span><span class="zh">科普与使用介绍 · 不构成投资建议 · 请以官方网页当前信息为准</span></span></footer>
+    </article>
+  </main>
+  <aside class="rail" aria-label="Quick facts">
+    <div class="rail-card"><div class="rail-title"><span class="en">Reading progress</span><span class="zh">阅读进度</span></div><div class="rail-progress"><span id="railProgress"></span></div><p id="progressText">0% read</p></div>
+    <div class="rail-card"><div class="rail-title"><span class="en">The short version</span><span class="zh">一句话了解</span></div><p><span class="en">C13 identity authorizes.<br>Ethereum wallet submits.</span><span class="zh">C13 身份负责授权。<br>以太坊钱包负责提交。</span></p></div>
+    <div class="rail-card"><div class="rail-title"><span class="en">Start here</span><span class="zh">从这里开始</span></div><div class="external-links"><a href="https://quantumdogcoin.github.io/home/" target="_blank" rel="noopener"><span class="en">QDOG homepage ↗</span><span class="zh">QDOG 项目首页 ↗</span></a><a href="#start"><span class="en">Getting started ↓</span><span class="zh">开始体验 ↓</span></a></div></div>
+    <a href="#top" class="to-top"><span class="en">Back to top ↑</span><span class="zh">返回顶部 ↑</span></a>
+  </aside>
+</div>
+<script>
+(() => {
+  const body = document.body;
+  const languageToggle = document.getElementById('languageToggle');
+  const searchInput = document.getElementById('searchInput');
+  const sections = Array.from(document.querySelectorAll('.chapter'));
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const emptySearch = document.getElementById('emptySearch');
+  const sidebar = document.getElementById('sidebar');
+  const progressBar = document.getElementById('progressBar');
+  const railProgress = document.getElementById('railProgress');
+  const progressText = document.getElementById('progressText');
+  function language() { return body.classList.contains('lang-zh') ? 'zh' : 'en'; }
+  function setLanguage(lang) {
+    const isZh = lang === 'zh';
+    body.classList.toggle('lang-zh', isZh);
+    body.classList.toggle('lang-en', !isZh);
+    document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+    document.title = isZh ? 'QDOG — 后量子探索与使用指南' : 'QDOG — A Post-Quantum Field Guide';
+    searchInput.placeholder = isZh ? '搜索本指南' : 'Search this guide';
+    searchInput.setAttribute('aria-label', isZh ? '搜索本指南' : 'Search this guide');
+    languageToggle.setAttribute('aria-label', isZh ? '切换到英文' : 'Switch to Chinese');
+    languageToggle.title = isZh ? '切换到英文' : 'Switch to Chinese';
+    document.querySelector('.brand').setAttribute('aria-label', isZh ? 'QDOG 入门指南' : 'QDOG Field Guide');
+    sidebar.setAttribute('aria-label', isZh ? '指南导航' : 'Guide navigation');
+    document.querySelector('.rail').setAttribute('aria-label', isZh ? '快速信息' : 'Quick facts');
+    runSearch();
+    updateProgress();
+  }
+  languageToggle.addEventListener('click', () => setLanguage(language() === 'en' ? 'zh' : 'en'));
+  document.getElementById('printButton').addEventListener('click', () => window.print());
+  document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+  navLinks.forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
+  function runSearch() {
+    const q = searchInput.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    sections.forEach(section => {
+      const text = Array.from(section.querySelectorAll('.' + language())).map(el => el.textContent).join(' ').toLocaleLowerCase();
+      const match = !q || text.includes(q);
+      section.classList.toggle('hidden-by-search', !match);
+      if (match) visible++;
+    });
+    emptySearch.classList.toggle('show', visible === 0);
+    updateProgress();
+  }
+  searchInput.addEventListener('input', runSearch);
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progressBar.style.width = value + '%';
+    railProgress.style.width = value + '%';
+    progressText.textContent = language() === 'zh' ? Math.round(value) + '% 已阅读' : Math.round(value) + '% read';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+})();
+</script>
+</body>
+</html>
