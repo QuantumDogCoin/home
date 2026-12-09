@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantumDog $QDOG — 后量子代币白皮书</title>
+<meta name="description" content="QuantumDog (QDOG) 白皮书 — 以太坊主网上的后量子代币，由 SPHINCS+ C13 无状态哈希签名守护。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&family=Press+Start+2P&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/* QuantumDog Whitepaper — Pixel-Fortress book styles (matches quantumdogcoin.github.io) */
+:root{
+  --primary:#228b22;--primary-dark:#1a6b1a;--primary-light:#2db92d;
+  --accent:#ffd700;--accent-dark:#ccac00;
+  --bg:#1a1a1a;--bg-darker:#0f0f0f;
+  --text:#fff;--muted:rgba(255,255,255,.55);--body:rgba(255,255,255,.85);
+  --glow:0 0 20px rgba(255,215,0,.3);
+  --display:'Jacquarda Bastarda 9',fantasy,serif;
+  --pixel:'Press Start 2P',monospace;
+  --serif:'Noto Serif SC',Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:var(--serif);line-height:1.9;font-size:16px;
+  background-image:repeating-linear-gradient(0deg,rgba(255,215,0,.015) 0 2px,transparent 2px 24px)}
+.pixel{image-rendering:pixelated}
+
+/* ===== book pages ===== */
+.book{max-width:880px;margin:0 auto;padding:3rem 1.25rem}
+.page{background:var(--bg-darker);border:2px solid var(--accent);border-radius:6px;
+  box-shadow:0 10px 40px rgba(0,0,0,.5),var(--glow);padding:4.5rem 4rem;position:relative;
+  margin-bottom:2.5rem;min-height:600px;display:flex;flex-direction:column}
+@media(max-width:768px){.page{padding:3rem 1.5rem}}
+.runhead{display:flex;justify-content:space-between;font-family:var(--pixel);font-size:.5rem;
+  color:var(--muted);letter-spacing:2px;border-bottom:1px solid rgba(255,215,0,.2);
+  padding-bottom:.75rem;margin-bottom:3rem}
+.pageno{font-family:var(--pixel);font-size:.55rem;color:var(--accent-dark);text-align:center;margin-top:3rem;letter-spacing:2px}
+.page > .content{flex:1}
+
+/* ===== cover ===== */
+.cover{background:linear-gradient(150deg,#0f0f0f 0%,#0f0f0f 55%,#123a12 100%);text-align:center;
+  align-items:center;justify-content:center;min-height:920px;padding:4rem 2rem;overflow:hidden;position:relative}
+.cover::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,215,0,.35);border-radius:4px;pointer-events:none}
+.cover .logo{width:200px;height:200px;margin:0 auto 2rem;filter:drop-shadow(0 0 40px rgba(255,215,0,.55));
+  animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 30px rgba(255,215,0,.5))}
+  50%{transform:scale(1.04);filter:drop-shadow(0 0 55px rgba(255,215,0,.75))}}
+.cover .kicker{font-family:var(--pixel);font-size:.6rem;color:var(--primary-light);letter-spacing:4px;margin-bottom:1.5rem}
+.cover h1{font-family:var(--display);font-size:clamp(3rem,9vw,4.8rem);color:var(--accent);
+  letter-spacing:3px;text-shadow:0 0 25px rgba(255,215,0,.8);line-height:1.15}
+.cover .subtitle{font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--text);margin-top:1rem}
+.cover .edition{font-family:var(--pixel);font-size:.55rem;color:var(--accent-dark);letter-spacing:3px;margin-top:2.5rem}
+.cover .chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:2rem}
+.chip{font-family:var(--mono);font-size:.72rem;border:1px solid rgba(255,215,0,.4);border-radius:999px;
+  padding:.25rem .85rem;color:var(--accent);background:rgba(26,26,26,.7)}
+.cover .publine{margin-top:3rem;color:var(--muted);font-size:.85rem}
+
+/* ===== TOC ===== */
+.toc-title{font-family:var(--display);font-size:2.2rem;color:var(--accent);text-align:center;
+  text-shadow:0 0 15px rgba(255,215,0,.6);margin:1rem 0 2.5rem}
+.toc{list-style:none}
+.toc li{display:flex;align-items:baseline;gap:.75rem;padding:.65rem 0;font-size:1.02rem}
+.toc .ch{font-family:var(--display);color:var(--primary-light);font-size:1.3rem;min-width:2.2rem}
+.toc .t{color:var(--text)}
+.toc a{color:inherit;text-decoration:none}
+.toc a:hover .t{color:var(--accent)}
+.toc .dots{flex:1;border-bottom:2px dotted rgba(255,215,0,.35);transform:translateY(-4px)}
+.toc .pg{font-family:var(--pixel);font-size:.5rem;color:var(--accent-dark)}
+.toc .sub{color:var(--muted);font-size:.85rem;margin-top:.15rem}
+
+/* ===== chapters ===== */
+.chapter-no{font-family:var(--display);font-size:4rem;color:var(--primary);line-height:1;
+  text-shadow:0 0 20px rgba(34,139,34,.5);margin-bottom:.25rem}
+.chapter-no small{display:block;font-family:var(--pixel);font-size:.5rem;color:var(--muted);
+  letter-spacing:3px;margin-bottom:.5rem}
+h2.cht{font-family:var(--display);font-size:2rem;color:var(--accent);letter-spacing:1px;
+  text-shadow:0 0 14px rgba(255,215,0,.5);margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,215,0,.25)}
+h3{font-family:var(--serif);font-weight:900;color:var(--accent);font-size:1.15rem;margin:2.2rem 0 .8rem}
+h3::before{content:"▸ ";color:var(--primary-light)}
+p{margin-bottom:1.2rem;text-align:justify}
+p b,li b{color:var(--accent);font-weight:600}
+code{font-family:var(--mono);color:#ffed4e;font-size:.85em;background:rgba(255,215,0,.07);
+  border:1px solid rgba(255,215,0,.2);border-radius:3px;padding:.1em .4em}
+
+/* drop cap */
+.dropcap::first-letter{font-family:var(--display);font-size:3.4em;color:var(--accent);float:left;
+  line-height:.85;margin:.08em .18em 0 0;text-shadow:0 0 12px rgba(255,215,0,.5)}
+
+/* pull quote */
+blockquote{margin:2rem 0;padding:1.2rem 1.6rem;border-left:3px solid var(--accent);
+  background:rgba(255,215,0,.05);font-family:var(--display);font-size:1.35rem;color:var(--accent);
+  line-height:1.7;text-shadow:0 0 10px rgba(255,215,0,.3);border-radius:0 6px 6px 0}
+blockquote .src{display:block;font-family:var(--pixel);font-size:.5rem;color:var(--muted);margin-top:.75rem;letter-spacing:2px}
+
+/* warning box */
+.warnbox{background:rgba(224,162,59,.1);border:1px solid #e0a23b;border-left:4px solid #e0a23b;
+  border-radius:4px;padding:1.1rem 1.4rem;color:#fff0cc;font-size:.9rem;margin:1.5rem 0}
+.warnbox b{color:#e0a23b}
+
+/* threat box (red) */
+.threat{background:rgba(224,85,85,.08);border:1px solid #e05555;border-left:4px solid #e05555;
+  border-radius:4px;padding:1.1rem 1.4rem;margin:1.5rem 0}
+.threat .t{color:#ff8080;font-weight:900;font-family:var(--serif)}
+.threat p{margin:0;font-size:.95rem}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}
+th{font-family:var(--pixel);font-size:.5rem;letter-spacing:2px;color:var(--primary-light);
+  text-align:left;padding:.7rem .8rem;border-bottom:2px solid var(--accent)}
+td{padding:.7rem .8rem;border-bottom:1px solid rgba(255,215,0,.15)}
+td.v{font-family:var(--mono);color:var(--accent);word-break:break-all}
+td.k{color:var(--muted);width:34%}
+
+/* figure */
+figure{margin:2rem 0;text-align:center}
+figure img{width:180px;filter:drop-shadow(0 0 25px rgba(255,215,0,.45))}
+figcaption{font-family:var(--pixel);font-size:.5rem;color:var(--muted);letter-spacing:2px;margin-top:.8rem}
+
+/* CA bar */
+.cabar{background:rgba(26,26,26,.9);border:2px dashed var(--accent-dark);border-radius:6px;
+  padding:1rem 1.25rem;margin:1.5rem 0}
+.cabar .lab{font-family:var(--pixel);font-size:.5rem;color:var(--primary-light);letter-spacing:2px}
+.cabar .addr{font-family:var(--mono);font-size:.82rem;color:var(--accent);word-break:break-all;
+  margin-top:.5rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.copybtn{font-family:var(--pixel);font-size:.5rem;background:linear-gradient(135deg,#ffd700,#ccac00);
+  color:#1a1a1a;border:2px solid var(--accent);border-radius:4px;padding:.45rem .7rem;cursor:pointer;white-space:nowrap}
+.copybtn:hover{box-shadow:0 0 12px rgba(255,215,0,.5)}
+
+/* back cover */
+.backcover{background:linear-gradient(210deg,#0f0f0f 0%,#0f0f0f 55%,#123a12 100%);text-align:center;
+  align-items:center;justify-content:center;min-height:520px;padding:4rem 2rem;position:relative;overflow:hidden}
+.backcover::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,215,0,.35);border-radius:4px;pointer-events:none}
+.backcover img{width:120px;filter:drop-shadow(0 0 25px rgba(255,215,0,.5));margin-bottom:1.5rem}
+.backcover .bt{font-family:var(--display);font-size:1.8rem;color:var(--accent);text-shadow:0 0 15px rgba(255,215,0,.6)}
+.backcover .links{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;font-size:.9rem}
+a{color:var(--accent)}
+
+/* ===== language system ===== */
+.lang{display:none}
+body.en .lang.en{display:block}
+body.zh .lang.zh{display:block}
+.langbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1rem;
+  background:linear-gradient(135deg,rgba(15,15,15,.92),rgba(26,107,26,.7));backdrop-filter:blur(8px);
+  border:2px solid var(--accent);border-radius:6px;padding:.6rem 1rem;margin-bottom:1.5rem}
+.langbar img{width:28px;height:28px}
+.langbar .t{font-family:var(--display);color:var(--accent);font-size:1.05rem;letter-spacing:1px;flex:1;white-space:nowrap}
+.langbtn{font-family:var(--pixel);font-size:.5rem;letter-spacing:1px;padding:.45rem .7rem;border-radius:4px;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid rgba(255,215,0,.35)}
+.langbtn:hover{box-shadow:0 0 10px rgba(255,215,0,.4)}
+body.en #btn-en{background:linear-gradient(135deg,#ffd700,#ccac00);color:#1a1a1a;border-color:var(--accent)}
+body.zh #btn-zh{background:linear-gradient(135deg,#ffd700,#ccac00);color:#1a1a1a;border-color:var(--accent)}
+.langbar .wl{font-family:var(--mono);font-size:.72rem;color:var(--accent);white-space:nowrap}
+@media(max-width:600px){.langbar .wl{display:none}.langbar .t{font-size:.9rem}}
+</style>
+</head>
+<body class="en">
+<div class="book">
+
+<div class="langbar">
+  <img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEX7+/z6ixsEAgP82rfjcRWdVyRYLBVdWV2moKXomlWCfX/7wX2CPxWCe4S/usH5voFsGoE6AAAAEHRSTlP/////////////////////zSGylAAAAcZJREFUeNrVlb9u1DAcxz+2QS0Ml/gqFioVn4WQuqCIDl3LwA6oDwCvADvqo9zMxAMwwILEALoniMxWqToS6FIk4jDcXS5xLmckhAS/JXby0e+fv78Y/jOTdtPL1tKcmD4gWt8LdD7s4YUp1FFp7RSktX0PlgLx4HMKQCHSPAQmJezNF6+Sy0qMXDeEBK19CvAkFfepZeBB3nl4cIZMQHsnTV2uXSyBpwZgoscGkPe0tmdBFQ7gCyMH+J9QvO4Cs45Dl8J5F/DLlNx696wN+GUzWpa9C8+ibdeaoLLTj5ervVil3XRS+p19qL+VBw7g7hzxtRvC2uOiKFe7CtKwisOPGtQrB7AjmrrWvRzbidZ6IRkp349NqKi6LptKjX+eukBRMrl1AahRDpa8LzmZLJ5qBNLnfcldX2Zdfbd23m3Zwn6sfFWfBmTv9OZhaVbeab19cLyzj7YCwEUEqGZ9QLXHsDmrG8VACGI5RAAXA6Z/HCIKPOZmS5bhaQJTzjNVCTcIIDNQPpZDPQy8+c0qTARQs5iHLAa4v9jqZvK3AMHU9AF1tB3YDWTcA65mkSQ/ZJt+iGtLDgFOy7cb7yzYvd0s83/qOv4FU/VsnaxNe4YAAAAASUVORK5CYII=" alt="QuantumDog logo">
+  <span class="t">QuantumDog · Whitepaper</span>
+  <button class="langbtn" id="btn-en" onclick="setLang('en')">EN</button>
+  <button class="langbtn" id="btn-zh" onclick="setLang('zh')">中文</button>
+  <a class="wl" href="https://quantumdogcoin.github.io/home/Token/" target="_blank" rel="noopener">C13 Wallet ↗</a>
+</div>
+
+<div class="lang zh">
+
+<!-- ============ 封面 ============ -->
+<section class="page cover">
+  <div>
+    <img class="logo pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEABAMAAACuXLVVAAAAMFBMVEX7+/z6ixsEAgL82rbgchmiWiVbKxGhnZ9gXF72rmL7wX7tu4l4QiFBPUKLeGzCvsLlxk08AAAAEHRSTlP/////////////////////zSGylAAAC3dJREFUeNrtnV2MJFUVx39dt7qnl/3qclHW2cC2jcrGZJ2C1sQPYGcRI0+bJojRREhrgjyZTHgBNJDJJOr6IBl90MQHM/FFgw8MGBMTDTRKgtF0thZelsQ0tTGwK7vYgxDs+bg9PtRHV3VXVVdX11SB9nmZqepbdf91zv983FO3Z2AmM5nJTGYyk5nMZCYzeb9JrfaDVO9XmHB6AM6s5gRg7pj9Syc9AEqS+W1FZA7g2ODXah4ArMdWFyfFnRaAlwDU7pWnuotpqiA2CR9aB8RVAHEIiq+kBEDE1dRld352N8v0u9maQKkC6lX7aBdoZQrgoarfC3RohjrrSq32cMocsPhvKV3o0kA9SOlChK4mCFUxAJTnAVhoWfODNNDgXjZXQ+ePj2A8gJU1z/zUAWnwtGuB0nMfDgyWYRqa1AuUjxje+cWH/nEY5RKbpjNA/kLTrvv6X+yj4+6F8vBGGiR0NHrcJv0t5g6M+MDWM7UTg7t94cY1AGUpBRPYGhWO/4lDiOPQ5rQxOvjeH1IDjhtWqIpJAyVG+lGc+enDAgAvBAz+TW0FOGUA8u3YGasw3gALA31rqDeA9Dy+uKvkM4fypn3fSszCJVIDy4DabXnR3u6fH/m7p7rdzw2Or3eCpQ78floN1AZPNFCANIKGfvrv1rwbnsHQN6fSgAJ45y9CP2R+/tbtfsqK0dR1AN6JF+iVuGFC/aJ2AG7GCB37h49CC4R90XY8HhaiOeioVD3o4Lgy7o51hyXFA3FcUYnmoD3/aWd+drTFQE09rWmapn1ZB7jhRksFehwVFKI5aGXAu32etjBSCogz7in1Sp2OHbjEoRg8VGJQ4HQLoHSm0/kKwPnhUcVDA0g7WoVFadFQbsTgYYQGDh+xKFCoMKgBy/OeyGzPf8B/3R0d0xmhMbZ6jAC4aSu1Apxx7tJ7DWTFO0w9APBAp9PpdJoAz16LtD97B9heTqoB2wnubvlj6twxhxpBAcdeM51at37ebI7zhGgTLUKhBX1vTN804cjg8DRwZkC0TsOXrs+NDQbjOKJWoOgncr9Jf6BBYyjnPNGwgybx4mE0gA0kMMyi74HDAlGB+/0574kmsOMcbW/gpPBkGqjgeVzHCE33CW+Hg8MkexyggWcN8fZSopqwUOHoxTK8OvLJ85V+zzJQF0aLz7cqYPbchF2CV68mNcFigAKg79hAhn2M6h5t67C1nNQEBgSF0oZroMBIa+JGAuBPwK8TAtCgFHT+CYsEhWB49BnQ1IrIW2YyAEvQC/5kxwoTxeBPX8f7yS7wpWQAmh46D9lABwy+Fnxdz+OIwIZdnkweikNTiVI9tU7xQGiU9dQytinD0nKEBkqejDQqLdgJcgG3fBR+FcxNboJd2wih4BqRmbTvv9V2wki4EQGuFQGhmUKHZBNgNbJWWI2qJ73FYxWWpm9Ujti5NC6IeX/fSB3ATliMcGKRN6uHdrWiADSm63+pw5yZGMAqkUpeHMO0wtQAgr28VrvJsetypPo8sVCXyZLReuAFD2wvhYYVn/o8HBTpAajyqLnONovjSaDHifhKdBTaCsyRc1aEKo0v59xaPhmAgDgzB7X1ApP2it9NXJSGhMBqNLVHNBAenNUkHt5zc115PnZTNmEkDPa0suNj8zwQqxu3GJo3IgGUYC2g4MT8js3wMv1HzThWNJJxICjW9xucYc3m4FZ8s5VIxgEloCJeVazTBUBZ+sBarLTQS+QFjeClbZXb3Od/Zi0G7WS8lBUQCJzpH7lmbWyMjOZ9czmJBvrWgHLtSf/8Czaz4zKvQWjiGk/hZebmh1e0Ldsf+uFJc7iETmYCmmusuQWt6jzzlRaAUVlajbgyZqwe885IqUKnhri6/ALc+cjQ8r1vlufDXg7VPE3V4oHwduG4l1Y1KG3R1WzdX/W156KakDVPK6tQCQcwjgNN2GLXgSk/6GNoRFlS9taUjYj6cpwGlCpw6i2X0P4VXyfyOnesFpGxxmmgbxLSBACdpcgkVhw8ZDEpCW1jFipBGihUwklQA5cEN5sRLevxccAMq/MQlKMo4FYkZtQSI15F5NY+asu3NArNhltQdBRfjFxExgGgDh7880PqCCtGqvAK7GwA3BoZLGPWhH+2lb4+lG3KoXctYcLHgP1G0uW5byFqqWCo3/hSWAOwCj36sHMtohTuRpNUxc8tWn3R4Yl+FXZTE5ogtUNj0lUcADsAv2Vh5IWZFGwHsGDOPvf9YEdKrT8AnNODbvBdp6RsRi1yUwEg34YTI7d0i5fHxysgBoD9TsisBKtga8gIZc/xazBu4TJ+I1PhEJ8xUQ9y8a4LoPr1uXtkwSz4Nms4u0i6ALLb7Y7Z8TQegNS4LA/P8U7p4v7/cPguf/3xxjVdvAjKzi6WuDutYofihe1/09e04SWePFcF5ePO4UPzgFqdgEYx9hGtrKlXhAS4uzX80hIQnzQBvtWl8KSdCftmmvuIUKquPsVtAaVmfSjX1pgEQDwTOOWwDCp1Df897ohaiiYCUBpzR2nUPFXCLSbtSUJJjP2EOxrFdyMpeumIduPrAKq+r0ebQjm+F8TZTbeyFrBnYOg59IE+rPftKZIQperfTBMi7t6NiQDE6RH1Y63/JjP9ZF7QgGvZI4kF4KcgG3kC6DXh+T0CEG9f8dyxODuIPCuWtCPhpgk7mp6bCWwvuLiYHwCrtjl/T34ArF2sz2qLeQFw1rfn04YQvyru27w+rx1LE4OYYGz3G1Y9uP3PffvuEZcj3DDlbDjUsAnoV+15HPDInSmTcOI3Jv+qQeG6a+xmZQ4AAHYvJ02+aa8NcwTQzhmATM2uyQBII18TpDh/IgBpzp8IgJGzF7RzdsN2znHgTXIGwAzADMAMwAzADECuADbyBlDJG8BSvGGlvDmwlTeA3f9pNzT+v+PADMAMwAzAewtA+WztxNn80vHK8UsPtl98sFtbng7AxJ1SuwX7k/vAeqPNZ0c2FKoH96pT6j7tyn066LoQdZ0XT2TPgdq36waALg0DXqxmDUAxQAf5skQK7O/WZgngelmXho4B9bquIziRLYCyqCMEoBtWdaD/NVsAWwagGwjquoHQEVP8faQk3XJrtrp1IIWQvm2OGYdiXUB9mtalksYlBieruVbFuuBChhp4LOCc+ESGANZGynSJbC/nREL767/G6Ldh9gRAI3hpUjeSL1gm10BZBMxVT6zKBBoYDTuG7j8t9wyAGTg/YCCFkYEGqgR9YcjQOQkJ3UBMNFqDHtrw2aNwDt7wvC/fl/aOyjjPIXOKA5acTOyH6WmgnBmAZtDJeoa5wEd3txLQexmbQEowvDsZs05GwjDckGSExac9JaE46cuI2deEuhipC/LtDzTzASCDnSM7ACJZUpkKQOB37KSeHYBNKwD5ko8hsiah8Otcz94N9TAyZgEgaLZSlgAE6YmSQgQAoJcpACM9NShpMDAfE7zXAOj/lxowRkvDLAHI5OEvHQCiTXv695jT7CnVSWFvoZrwujoYkhSMoE7jeO06dbs7kbkJJLTbwjEEImlNmrgkE23qSN3Iwwt2nRpQn35hlogDW25JIFJITwk0UPIQwXAIIbImIRIQ9oMb2bbrAeaWbL1LgPoUXEiqgTlhqV3YWUlmboKhmJR1NtzcXWrLdgorsyQAegA/RgjdcLdZ50NCMXD/ulGZdnkdSzTogQb37f/RUTg6wH/p4oZn3F63asvctPqglN5iQM/UBL2zrzY3BQi9HarJ9T3lwPIvq3aHIHSzf2uvkpHGnWevX+8pJ+BlPYWqdLItHL5/pKR+86s/u/UxDKtP7PsbAFr8fzs1BYAhVS52AXY32lDeFx+ASkqy88fB0++dF5h5L82K6QOY8P+a8bD283gDO3sEwMWxtRZdt13YWwC+tKQxqpX7l5nJTGYyk5nMZCbvE/kvHQEHaxUvP/QAAAAASUVORK5CYII=" alt="QuantumDog 像素犬 Logo">
+    <div class="kicker">POST-QUANTUM TOKEN · ETHEREUM MAINNET</div>
+    <h1>QUANTUMDOG</h1>
+    <div class="subtitle">后量子代币白皮书<br>—— 由无状态哈希签名守护 ——</div>
+    <div class="chips">
+      <span class="chip">$QDOG</span>
+      <span class="chip">SPHINCS+ C13</span>
+      <span class="chip">FIPS 205</span>
+      <span class="chip">ERC-20 · 固定供应 10 亿</span>
+    </div>
+    <div class="edition">WHITEPAPER · v1.0 · 2026.12</div>
+    <div class="publine">A post-quantum experiment on Ethereum mainnet</div>
+  </div>
+</section>
+
+<!-- ============ 目录 ============ -->
+<section class="page">
+  <div class="runhead"><span>QUANTUMDOG WHITEPAPER</span><span>目 录</span></div>
+  <div class="content">
+    <div class="toc-title">目 录</div>
+    <ul class="toc">
+      <li><span class="ch">I</span><a href="#c1"><span class="t">引言：一条为 Q-Day 而生的犬</span></a><span class="dots"></span><span class="pg">03</span></li>
+      <li><span class="ch">II</span><a href="#c2"><span class="t">威胁模型：量子计算机如何撬开今天的钱包</span></a><span class="dots"></span><span class="pg">05</span></li>
+      <li><span class="ch">III</span><a href="#c3"><span class="t">解法：SPHINCS+ 与无状态哈希签名</span></a><span class="dots"></span><span class="pg">08</span></li>
+      <li><span class="ch">IV</span><a href="#c4"><span class="t">C13 身份体系：密钥永不出浏览器</span></a><span class="dots"></span><span class="pg">11</span></li>
+      <li><span class="ch">V</span><a href="#c5"><span class="t">QDOG 代币与链上合约</span></a><span class="dots"></span><span class="pg">14</span></li>
+      <li><span class="ch">VI</span><a href="#c6"><span class="t">安全哲学、局限与风险披露</span></a><span class="dots"></span><span class="pg">17</span></li>
+      <li><span class="ch">∎</span><a href="#end"><span class="t">结语：在 Q-Day 之前</span></a><span class="dots"></span><span class="pg">20</span></li>
+    </ul>
+    <figure>
+      <img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEX7+/z6ixsEAgP82rfjcRWdVyRYLBVdWV2moKXomlWCfX/7wX2CPxWCe4S/usH5voFsGoE6AAAAEHRSTlP/////////////////////zSGylAAAAcZJREFUeNrVlb9u1DAcxz+2QS0Ml/gqFioVn4WQuqCIDl3LwA6oDwCvADvqo9zMxAMwwILEALoniMxWqToS6FIk4jDcXS5xLmckhAS/JXby0e+fv78Y/jOTdtPL1tKcmD4gWt8LdD7s4YUp1FFp7RSktX0PlgLx4HMKQCHSPAQmJezNF6+Sy0qMXDeEBK19CvAkFfepZeBB3nl4cIZMQHsnTV2uXSyBpwZgoscGkPe0tmdBFQ7gCyMH+J9QvO4Cs45Dl8J5F/DLlNx696wN+GUzWpa9C8+ibdeaoLLTj5ervVil3XRS+p19qL+VBw7g7hzxtRvC2uOiKFe7CtKwisOPGtQrB7AjmrrWvRzbidZ6IRkp349NqKi6LptKjX+eukBRMrl1AahRDpa8LzmZLJ5qBNLnfcldX2Zdfbd23m3Zwn6sfFWfBmTv9OZhaVbeab19cLyzj7YCwEUEqGZ9QLXHsDmrG8VACGI5RAAXA6Z/HCIKPOZmS5bhaQJTzjNVCTcIIDNQPpZDPQy8+c0qTARQs5iHLAa4v9jqZvK3AMHU9AF1tB3YDWTcA65mkSQ/ZJt+iGtLDgFOy7cb7yzYvd0s83/qOv4FU/VsnaxNe4YAAAAASUVORK5CYII=" alt="QuantumDog logo">
+      <figcaption>FIG.0 — THE QUANTUM DOG · PIXEL-FORTRESS</figcaption>
+    </figure>
+  </div>
+  <div class="pageno">— 02 —</div>
+</section>
+
+<!-- ============ 第一章 ============ -->
+<section class="page" id="c1">
+  <div class="runhead"><span>第一章 · 引言</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>I</div>
+    <h2 class="cht">引言：一条为 Q-Day 而生的犬</h2>
+
+    <p class="dropcap">每一代密码学，都有它自己的末日时钟。上一代叫“计算机太慢”，这一代叫<b>Q-Day</b>——量子计算机强大到足以伪造今天区块链签名的那个日子。没有人知道它何时到来：可能是十年，可能是明天。但密码学界已经形成共识：迁移必须<b>在威胁到来之前</b>开始，因为对手可以从现在就开始收集数据，等机器成熟了再动手。</p>
+
+    <p>QuantumDog（$QDOG）诞生于这个共识的裂缝里。它是以太坊主网上的一个后量子实验：一枚标准的 ERC-20 代币，叠加一套完整的<b>SPHINCS+ C13 无状态哈希签名身份体系</b>。它不承诺颠覆，不承诺暴富叙事——它只想回答一个问题：<b>当椭圆曲线不再可信时，一条链上的身份与转账，应该长什么样？</b></p>
+
+    <blockquote>
+      椭圆曲线是给经典计算机时代修的桥。<br>哈希签名，是给量子时代砌的墙。
+      <span class="src">— QUANTUMDOG ETHOS</span>
+    </blockquote>
+
+    <p>本白皮书面向两类读者：想理解“后量子”到底在说什么的普通持币人，以及想看清 C13 / SPHINCS+ 在 EVM 上如何落地的开发者。全文分为六章：第二章拆解威胁模型；第三章解释为什么答案是 SPHINCS+；第四章展开 C13 身份的技术细节；第五章给出 QDOG 的代币规格与三份链上合约；第六章坦诚讨论局限与风险——一本不给风险留位置的白皮书，不值得被信任。</p>
+  </div>
+  <div class="pageno">— 03 —</div>
+</section>
+
+<!-- ============ 第二章 ============ -->
+<section class="page" id="c2">
+  <div class="runhead"><span>第二章 · 威胁模型</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>II</div>
+    <h2 class="cht">威胁模型：量子计算机如何撬开今天的钱包</h2>
+
+    <p class="dropcap">今天，几乎整个加密世界的账户安全都压在同一根支柱上：<code>ECDSA / secp256k1</code> 椭圆曲线数字签名。你的私钥是一个 256 位数，公钥是曲线上一个点。从公钥反推私钥，经典计算机需要约 2¹²⁸ 次运算——宇宙热寂之前都算不完。但 1994 年，Peter Shor 证明了一件事：<b>量子计算机可以在多项式时间内求解椭圆曲线离散对数。</b>支柱就此出现了裂纹。</p>
+
+    <h3>两种攻击路径</h3>
+    <div class="threat">
+      <div class="t">路径一 · 直接伪造（Q-Day 当天）</div>
+      <p>足够规模的容错量子计算机运行 Shor 算法，从你暴露过公钥的地址直接恢复私钥，签署任意转账。届时整个 ECDSA 生态——以太坊的 EOA、比特币的 P2PK 早期地址——在同一夜之间失去签名能力。</p>
+    </div>
+    <div class="threat">
+      <div class="t">路径二 · 先窃取，后解密（Harvest Now, Decrypt Later）</div>
+      <p>更阴险，且<b>今天已经在发生</b>：对手不需要现在就有量子计算机，只需要记录链上现存的公钥与通信流量，存进冷存储，等 Q-Day 到来再批量伪造。你今天的一次正常转账，可能就是在给十年后的攻击者递刀。</p>
+    </div>
+
+    <h3>为什么“到时候再换”行不通</h3>
+    <p>密码学迁移的历史经验是：<b>换算法比换电池慢得多。</b>NIST 的后量子标准化走了八年；互联网的 TLS 套件迁移走了十几年。链上资产没有“重置密码”选项——签名算法就是资产的所有权本身。等到量子威胁成为现实，留在旧曲线上的每一枚币，都将成为只进不出的单向门。QDOG 的选择很简单：在墙还没被撞的时候，就先搬进哈希砌的房子里。</p>
+
+    <p>值得说明的是，以太坊社区也在推进自己的 PQ 路线图（账户抽象与格密码方向）。QuantumDog 不与之竞争，而是把 NIST 标准中<b>最保守的那一支</b>——纯哈希签名——完整地搬上主网，作为可以今天就能亲手触摸的后量子沙盒。</p>
+  </div>
+  <div class="pageno">— 05 —</div>
+</section>
+
+<!-- ============ 第三章 ============ -->
+<section class="page" id="c3">
+  <div class="runhead"><span>第三章 · 解法</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>III</div>
+    <h2 class="cht">解法：SPHINCS+ 与无状态哈希签名</h2>
+
+    <p class="dropcap">NIST 的后量子签名标准化竞赛，最终收录了三个基于格的方案与一个异类：<b>SPHINCS+</b>（2024 年标准化为 <b>FIPS 205</b>）。异类之处在于，它是标准中<b>唯一不依赖任何新数学结构</b>的方案——它的全部安全性，来自一个密码学界锤炼了三十年的老伙计：<b>哈希函数</b>。</p>
+
+    <h3>量子计算机对哈希，只有平方级折扣</h3>
+    <p>量子算法对哈希原像与抗碰撞性的最好攻击是 Grover 搜索，只带来平方级加速——而这一点加速，被参数直接加倍的哈希长度抵消殆尽。对 SPHINCS+ 的 Merkle 树与一次性签名结构，已知的量子攻击同样没有实质性优势。对比之下，Shor 对 ECDSA 是<b>指数级</b>的降维打击。一边是“数学结构被整体击穿”，一边是“安全位数打个对折再补回来”——差距不言自明。</p>
+
+    <h3>无状态：一个工程意义上的保命设计</h3>
+    <p>哈希签名有一个古老的诅咒：一次性密钥（如 WOTS+）用两次即私钥暴露。多数方案靠“有状态”管理——严格记录哪些密钥已用——而状态管理的失败在历史上反复导致真实私钥泄漏。SPHINCS+ 的回答是<b>无状态</b>：每次签名都从完整的 hypertree 重新推导路径，随机选取叶节点，永不依赖任何“记账”。签名一万次与签名第一次，安全等级完全一致。这是 NIST 把它收进标准的核心理由，也是 C13 选择它的核心理由。</p>
+
+    <h3>C13 参数：刻在合约里的骨骼</h3>
+    <table>
+      <tr><th>参数</th><th>取值</th><th>含义</th></tr>
+      <tr><td class="k">方案</td><td class="v">SPHINCS+ C13 (W+C_F+C)</td><td class="k">鲁棒变体组合</td></tr>
+      <tr><td class="k">(h, d, a, k, w)</td><td class="v">22, 2, 19, 7, 8</td><td class="k">树高/层数/FORS叶数/厚数/Winternitz</td></tr>
+      <tr><td class="k">WOTS 链 / 目标</td><td class="v">l=43, sum=208</td><td class="k">链长与校验和</td></tr>
+      <tr><td class="k">签名体积</td><td class="v">3,688 bytes</td><td class="k">以太坊链上完整验证</td></tr>
+      <tr><td class="k">哈希函数</td><td class="v">keccak256</td><td class="k">以太坊原生 precompile</td></tr>
+      <tr><td class="k">地址布局</td><td class="v">FIPS 205 §4.2</td><td class="k">与 NIST 标准对齐</td></tr>
+    </table>
+
+    <p>把 3,688 字节的签名放在 EVM 上逐字节验完，在多数“以太坊 + PQ”讨论还停留在纸面的当下，本身就是一次工程宣言：<b>后量子签名不必等待未来的链，今天就能在主网上跑通。</b></p>
+  </div>
+  <div class="pageno">— 08 —</div>
+</section>
+
+<!-- ============ 第四章 ============ -->
+<section class="page" id="c4">
+  <div class="runhead"><span>第四章 · C13 身份体系</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>IV</div>
+    <h2 class="cht">C13 身份体系：密钥永不出浏览器</h2>
+
+    <p class="dropcap">SPHINCS+ 答的是“签什么才安全”，C13 答的是“普通人在链上如何用上它”。C13 是 QuantumDog 的后量子身份标准：一套从 24 个英文单词到主网智能账户的完整路径。</p>
+
+    <h3>身份的四步诞生</h3>
+    <p><b>第一步，本地生成助记词。</b>在浏览器标签页内，用安全随机数生成 24 词 BIP-39 英文助记词——与比特币同源的词表，但没有第三只手：密钥生成由内嵌的开源 C13 WASM 完成（源码见 github.com/nconsigny/SPHINCS-），助记词<b>不上链、不上服务器、不出设备</b>。</p>
+    <p><b>第二步，派生后量子公钥。</b>助记词在本地派生出 64 字节的 SPHINCS+ C13 公钥（格式为 <code>0x</code> + 128 位十六进制）。身份 ID 由 <code>keccak256(pkSeed ‖ pkRoot)</code> 计算——身份即哈希，哈希即身份。</p>
+    <p><b>第三步，注册链上身份。</b>通过 C13IdentityFactory 调用 <code>register(bytes publicKey)</code>，只把公钥放上链。工厂合约为该身份预计算一个确定性的智能账户地址——你的 QDOG 余额，就是这个账户的 ERC-20 余额。</p>
+    <p><b>第四步，后量子授权转账。</b>身份之间的转账在本地用 SPHINCS+ 签名，由你的以太坊钱包（MetaMask 等）代为提交并支付 gas。签名摘要覆盖域名、合约地址、链 ID、动作类型、源身份、nonce、收款身份与金额；签名前还会与链上最新 nonce 比对，重放攻击无处遁形。链上由 SphincsC13Asm 合约逐字节验证这条 3,688 字节的签名。</p>
+
+    <h3>设计原则：最小暴露面</h3>
+    <blockquote>
+      量子犬的骨头，埋在自己的后院。
+      <span class="src">— C13 DESIGN PRINCIPLE</span>
+    </blockquote>
+    <p>这套架构刻意把“谁掌握密钥”与“谁支付 gas”分离：私钥世界完全后量子化且离线，交易世界沿用现有 EVM 设施。对用户而言是一次助记词备份的体验；对链而言是一次完整的 NIST 标准签名验证。两头都拿到了各自时代里最硬的东西。</p>
+  </div>
+  <div class="pageno">— 11 —</div>
+</section>
+
+<!-- ============ 第五章 ============ -->
+<section class="page" id="c5">
+  <div class="runhead"><span>第五章 · 代币与合约</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>V</div>
+    <h2 class="cht">QDOG 代币与链上合约</h2>
+
+    <p class="dropcap">QDOG 本体是一枚克制的、标准到近乎无聊的 ERC-20——而这份“无聊”，是刻意的。后量子实验的复杂度已经全部装进身份层，代币层就应当简单、可审计、无惊喜。</p>
+
+    <h3>代币规格</h3>
+    <table>
+      <tr><td class="k">名称 / 符号</td><td class="v">Quantum Dog · QDOG</td></tr>
+      <tr><td class="k">标准 / 网络</td><td class="v">ERC-20 · Ethereum Mainnet</td></tr>
+      <tr><td class="k">总供应量</td><td class="v">1,000,000,000 QDOG（固定 · 无公开增发）</td></tr>
+      <tr><td class="k">小数位</td><td class="v">18</td></tr>
+      <tr><td class="k">开源许可</td><td class="v">MIT</td></tr>
+    </table>
+
+    <h3>合约套件（三份，均已部署主网）</h3>
+    <div class="cabar">
+      <div class="lab">QDOG TOKEN · CA ✓ 链上数据已核验</div>
+      <div class="addr"><span id="ca">0xa4cccf04340e9a7d8883B506fc9bba11e941f90d</span>
+        <button class="copybtn" onclick="copyCA(this)">COPY</button>
+        <a href="https://etherscan.io/address/0xa4cccf04340e9a7d8883B506fc9bba11e941f90d" target="_blank" rel="noopener">Etherscan ↗</a></div>
+    </div>
+    <table>
+      <tr><th>合约</th><th>地址 / 角色</th></tr>
+      <tr><td class="k">SphincsC13Asm<br>（PQ 验证器）</td><td class="v">0x7d3d845f35D76E7e6cdf13Ea42e09607145f5Cc2<br><a href="https://etherscan.io/address/0x7d3d845f35D76E7e6cdf13Ea42e09607145f5Cc2" target="_blank" rel="noopener">Etherscan ↗</a> · 链上验证 SPHINCS+ C13 签名 · keccak256</td></tr>
+      <tr><td class="k">C13IdentityFactory<br>（身份工厂）</td><td class="v">0x03dE2c98bBf9D710c07bA2ec5e1599f6a08F4854<br><a href="https://etherscan.io/address/0x03dE2c98bBf9D710c07bA2ec5e1599f6a08F4854" target="_blank" rel="noopener">Etherscan ↗</a> · register(bytes publicKey) · 智能账户查找</td></tr>
+    </table>
+
+    <h3>如何上手</h3>
+    <p>打开官网的单文件 C13 钱包（quantumdogcoin.github.io/home/Token/）：无需安装、无需下载，浏览器内即可完成助记词生成、身份注册、QDOG 余额查询与后量子签名转账。未注册的身份，也可以先用普通 ERC-20 转账给预测出的账户地址进行注资。</p>
+  </div>
+  <div class="pageno">— 14 —</div>
+</section>
+
+<!-- ============ 第六章 ============ -->
+<section class="page" id="c6">
+  <div class="runhead"><span>第六章 · 风险披露</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>VI</div>
+    <h2 class="cht">安全哲学、局限与风险披露</h2>
+
+    <p class="dropcap">QuantumDog 的安全叙事建立在“哈希函数仍然安全”这一假设上。这是后量子领域里<b>最保守</b>的假设，但保守不等于绝对。本章把局限摆在明面上，请务必读完再决定参与程度。</p>
+
+    <h3>已知局限</h3>
+    <p><b>其一，实验性质。</b>C13 与 QDOG 是未经第三方审计的研究软件。SPHINCS+ 算法本身经过 NIST 多轮国际评审，但其在 EVM 上的具体实现（SphincsC13Asm、C13 WASM）属于前沿工程，代码以 MIT 开源供社区检验，却尚未有正式审计背书。</p>
+    <p><b>其二，成本。</b>每条后量子签名 3,688 字节，链上验证消耗可观 gas——这是纯哈希签名在今日以太坊上的物理代价，也是它此前未被大规模部署的原因。C13 把不可能变成了昂贵，昂贵是进步，不是终点。</p>
+    <p><b>其三，操作面。</b>C13 助记词仅支持英文词表（与界面语言无关）；助记词必须离线纸质备份，切勿截图、云端存储；空密码短语有特殊语义，需阅读官方文档后再操作。</p>
+
+    <div class="warnbox"><b>风险提示（原文精神）：</b>C13 是未经审计的研究软件；请勿在 C13 身份中存放重要资产；相关工具为社区性质，使用需自行承担风险。本白皮书为社区撰写的介绍性材料，不构成投资建议。</div>
+
+    <h3>安全哲学</h3>
+    <p>QuantumDog 不赌 Q-Day 的日期，不赌任何单一算法的永生。它做的事情只有一件：<b>把最保守的后量子原语，以完全开源、链上可验证的方式，安放进世界上最大的智能合约平台。</b>如果 Q-Day 明天到来，这里的签名依然站着；如果 Q-Day 永不到来，这里也只是多了一条诚实守门的犬。</p>
+  </div>
+  <div class="pageno">— 17 —</div>
+</section>
+
+<!-- ============ 结语 + 封底 ============ -->
+<section class="page" id="end">
+  <div class="runhead"><span>结语</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
+    <div class="chapter-no" style="text-align:center"><small>EPILOGUE</small>∎</div>
+    <h2 class="cht" style="border:none;text-align:center">在 Q-Day 之前</h2>
+    <p style="text-align:center;max-width:560px;margin:0 auto">固定供应十亿只，没有增发，没有曲线，只有哈希。<br>量子狼来之前，先领养一只量子犬。</p>
+    <blockquote style="text-align:left;max-width:620px;margin:2.5rem auto">
+      Woof. 哈希永固，吠声长存。
+      <span class="src">— THE QUANTUM DOG, 2026</span>
+    </blockquote>
+  </div>
+  <div class="pageno">— 20 —</div>
+</section>
+
+<section class="page backcover">
+  <div>
+    <img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEX7+/z6ixsEAgP82rfjcRWdVyRYLBVdWV2moKXomlWCfX/7wX2CPxWCe4S/usH5voFsGoE6AAAAEHRSTlP/////////////////////zSGylAAAAcZJREFUeNrVlb9u1DAcxz+2QS0Ml/gqFioVn4WQuqCIDl3LwA6oDwCvADvqo9zMxAMwwILEALoniMxWqToS6FIk4jDcXS5xLmckhAS/JXby0e+fv78Y/jOTdtPL1tKcmD4gWt8LdD7s4YUp1FFp7RSktX0PlgLx4HMKQCHSPAQmJezNF6+Sy0qMXDeEBK19CvAkFfepZeBB3nl4cIZMQHsnTV2uXSyBpwZgoscGkPe0tmdBFQ7gCyMH+J9QvO4Cs45Dl8J5F/DLlNx696wN+GUzWpa9C8+ibdeaoLLTj5ervVil3XRS+p19qL+VBw7g7hzxtRvC2uOiKFe7CtKwisOPGtQrB7AjmrrWvRzbidZ6IRkp349NqKi6LptKjX+eukBRMrl1AahRDpa8LzmZLJ5qBNLnfcldX2Zdfbd23m3Zwn6sfFWfBmTv9OZhaVbeab19cLyzj7YCwEUEqGZ9QLXHsDmrG8VACGI5RAAXA6Z/HCIKPOZmS5bhaQJTzjNVCTcIIDNQPpZDPQy8+c0qTARQs5iHLAa4v9jqZvK3AMHU9AF1tB3YDWTcA65mkSQ/ZJt+iGtLDgFOy7cb7yzYvd0s83/qOv4FU/VsnaxNe4YAAAAASUVORK5CYII=" alt="QuantumDog logo">
+    <div class="bt">QuantumDog ($QDOG)</div>
+    <div style="color:var(--muted);margin-top:.5rem">A post-quantum experiment on Ethereum mainnet</div>
+    <div class="links">
+      <a href="https://quantumdogcoin.github.io/home/Token/" target="_blank" rel="noopener">C13 Wallet</a>
+      <a href="https://x.com/QuantumDogCoin" target="_blank" rel="noopener">X · @QuantumDogCoin</a>
+      <a href="https://t.me/QuantumDogCoin" target="_blank" rel="noopener">Telegram · @QuantumDogCoin</a>
+      <a href="https://etherscan.io/address/0xa4cccf04340e9a7d8883B506fc9bba11e941f90d" target="_blank" rel="noopener">Etherscan</a>
+      <a href="https://github.com/nconsigny/SPHINCS-" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div style="font-family:var(--pixel);font-size:.5rem;color:var(--accent-dark);letter-spacing:2px;margin-top:2.5rem">MIT © 2026 · SPHINCS+ C13 · FIPS 205</div>
+  </div>
+</section>
+
+</div>
+
+<div class="lang en">
+
+<!-- ============ EN COVER ============ -->
+<section class="page cover">
+  <div>
+    <img class="logo pixel" src="data:image/png;base64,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" alt="QuantumDog pixel logo">
+    <div class="kicker">POST-QUANTUM TOKEN · ETHEREUM MAINNET</div>
+    <h1>QUANTUMDOG</h1>
+    <div class="subtitle">Post-Quantum Token Whitepaper<br>— Guarded by Stateless Hash Signatures —</div>
+    <div class="chips">
+      <span class="chip">$QDOG</span>
+      <span class="chip">SPHINCS+ C13</span>
+      <span class="chip">FIPS 205</span>
+      <span class="chip">ERC-20 · Fixed 1B Supply</span>
+    </div>
+    <div class="edition">WHITEPAPER · v1.0 · 2026.12</div>
+    <div class="publine">A post-quantum experiment on Ethereum mainnet</div>
+  </div>
+</section>
+
+<!-- ============ EN TOC ============ -->
+<section class="page">
+  <div class="runhead"><span>QUANTUMDOG WHITEPAPER</span><span>CONTENTS</span></div>
+  <div class="content">
+    <div class="toc-title">CONTENTS</div>
+    <ul class="toc">
+      <li><span class="ch">I</span><a href="#e-c1"><span class="t">Introduction: A Dog Born for Q-Day</span></a><span class="dots"></span><span class="pg">03</span></li>
+      <li><span class="ch">II</span><a href="#e-c2"><span class="t">Threat Model: How Quantum Computers Pick Today's Wallets</span></a><span class="dots"></span><span class="pg">05</span></li>
+      <li><span class="ch">III</span><a href="#e-c3"><span class="t">The Answer: SPHINCS+ and Stateless Hash Signatures</span></a><span class="dots"></span><span class="pg">08</span></li>
+      <li><span class="ch">IV</span><a href="#e-c4"><span class="t">The C13 Identity System: Keys Never Leave the Browser</span></a><span class="dots"></span><span class="pg">11</span></li>
+      <li><span class="ch">V</span><a href="#e-c5"><span class="t">The QDOG Token and On-Chain Contracts</span></a><span class="dots"></span><span class="pg">14</span></li>
+      <li><span class="ch">VI</span><a href="#e-c6"><span class="t">Security Philosophy, Limitations &amp; Risk Disclosure</span></a><span class="dots"></span><span class="pg">17</span></li>
+      <li><span class="ch">∎</span><a href="#e-end"><span class="t">Epilogue: Before Q-Day</span></a><span class="dots"></span><span class="pg">20</span></li>
+    </ul>
+    <figure>
+      <img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEX7+/z6ixsEAgP82rfjcRWdVyRYLBVdWV2moKXomlWCfX/7wX2CPxWCe4S/usH5voFsGoE6AAAAEHRSTlP/////////////////////zSGylAAAAcZJREFUeNrVlb9u1DAcxz+2QS0Ml/gqFioVn4WQuqCIDl3LwA6oDwCvADvqo9zMxAMwwILEALoniMxWqToS6FIk4jDcXS5xLmckhAS/JXby0e+fv78Y/jOTdtPL1tKcmD4gWt8LdD7s4YUp1FFp7RSktX0PlgLx4HMKQCHSPAQmJezNF6+Sy0qMXDeEBK19CvAkFfepZeBB3nl4cIZMQHsnTV2uXSyBpwZgoscGkPe0tmdBFQ7gCyMH+J9QvO4Cs45Dl8J5F/DLlNx696wN+GUzWpa9C8+ibdeaoLLTj5ervVil3XRS+p19qL+VBw7g7hzxtRvC2uOiKFe7CtKwisOPGtQrB7AjmrrWvRzbidZ6IRkp349NqKi6LptKjX+eukBRMrl1AahRDpa8LzmZLJ5qBNLnfcldX2Zdfbd23m3Zwn6sfFWfBmTv9OZhaVbeab19cLyzj7YCwEUEqGZ9QLXHsDmrG8VACGI5RAAXA6Z/HCIKPOZmS5bhaQJTzjNVCTcIIDNQPpZDPQy8+c0qTARQs5iHLAa4v9jqZvK3AMHU9AF1tB3YDWTcA65mkSQ/ZJt+iGtLDgFOy7cb7yzYvd0s83/qOv4FU/VsnaxNe4YAAAAASUVORK5CYII=" alt="QuantumDog logo">
+      <figcaption>FIG.0 — THE QUANTUM DOG · PIXEL-FORTRESS</figcaption>
+    </figure>
+  </div>
+  <div class="pageno">— 02 —</div>
+</section>
+
+<!-- ============ EN CH1 ============ -->
+<section class="page" id="e-c1">
+  <div class="runhead"><span>CHAPTER I · INTRODUCTION</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>I</div>
+    <h2 class="cht">Introduction: A Dog Born for Q-Day</h2>
+
+    <p class="dropcap">Every generation of cryptography has its own doomsday clock. The previous one read "computers too slow"; this one reads <b>Q-Day</b> — the day a quantum computer becomes powerful enough to forge the signatures securing today's blockchains. Nobody knows when it will arrive: perhaps a decade, perhaps tomorrow. But cryptographers have already reached a consensus: migration must begin <b>before the threat does</b>, because adversaries can start harvesting data now and strike once the hardware matures.</p>
+
+    <p>QuantumDog ($QDOG) was born in the seam of that consensus. It is a post-quantum experiment on Ethereum mainnet: a standard ERC-20 token wrapped in a complete <b>SPHINCS+ C13 stateless hash-signature identity system</b>. It promises no disruption and no get-rich narratives — it sets out to answer a single question: <b>when elliptic curves are no longer trustworthy, what should an on-chain identity and transfer actually look like?</b></p>
+
+    <blockquote>
+      Elliptic curves are bridges built for the classical age.<br>Hash signatures are walls built for the quantum one.
+      <span class="src">— QUANTUMDOG ETHOS</span>
+    </blockquote>
+
+    <p>This whitepaper addresses two kinds of readers: holders who want to understand what "post-quantum" actually means, and developers who want to see how C13 / SPHINCS+ lands on the EVM. Six chapters follow: Chapter II dissects the threat model; Chapter III explains why the answer is SPHINCS+; Chapter IV unpacks the C13 identity stack; Chapter V gives QDOG's token specifications and its three on-chain contracts; Chapter VI discusses limitations and risks candidly — a whitepaper that leaves no room for risk deserves no trust.</p>
+  </div>
+  <div class="pageno">— 03 —</div>
+</section>
+
+<!-- ============ EN CH2 ============ -->
+<section class="page" id="e-c2">
+  <div class="runhead"><span>CHAPTER II · THREAT MODEL</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>II</div>
+    <h2 class="cht">Threat Model: How Quantum Computers Pick Today's Wallets</h2>
+
+    <p class="dropcap">Today, nearly the entire crypto world rests its account security on a single pillar: <code>ECDSA / secp256k1</code> elliptic-curve signatures. Your private key is a 256-bit number; your public key is a point on the curve. Reversing one from the other takes a classical computer roughly 2¹²⁸ operations — longer than the heat death of the universe. But in 1994, Peter Shor proved that a quantum computer can solve the elliptic-curve discrete logarithm in polynomial time. The pillar cracked.</p>
+
+    <h3>Two attack paths</h3>
+    <div class="threat">
+      <div class="t">Path One · Direct forgery (on Q-Day itself)</div>
+      <p>A sufficiently large fault-tolerant quantum computer runs Shor's algorithm, recovers the private key from any address that has ever exposed its public key, and signs arbitrary transfers. Overnight, the entire ECDSA ecosystem — Ethereum's EOAs, Bitcoin's early P2PK addresses — loses the ability to sign at all.</p>
+    </div>
+    <div class="threat">
+      <div class="t">Path Two · Harvest now, decrypt later</div>
+      <p>Sneakier, and <b>already happening</b>: an adversary needs no quantum computer today — only the discipline to record on-chain public keys and traffic into cold storage, then forge in bulk once Q-Day arrives. Every ordinary transfer you make today may be handing a knife to an attacker ten years from now.</p>
+    </div>
+
+    <h3>Why "we'll switch later" doesn't work</h3>
+    <p>Cryptographic-migration history is unambiguous: <b>swapping algorithms is far slower than swapping batteries.</b> NIST's post-quantum standardization ran for eight years; the internet's TLS cipher-suite migration took over a decade. On-chain assets have no "reset password" option — the signature algorithm <i>is</i> ownership itself. When the quantum threat becomes real, every coin left on the old curve becomes a one-way door: money goes in, nothing comes out. QDOG's choice is simple: move into the house built of hashes before the wall gets struck.</p>
+
+    <p>It is worth noting that the Ethereum community is pursuing its own PQ roadmap (account abstraction and lattice-based cryptography). QuantumDog does not compete with it; instead, it brings the <b>most conservative branch</b> of the NIST standards — pure hash-based signatures — fully onto mainnet, as a post-quantum sandbox you can touch with your own hands today.</p>
+  </div>
+  <div class="pageno">— 05 —</div>
+</section>
+
+<!-- ============ EN CH3 ============ -->
+<section class="page" id="e-c3">
+  <div class="runhead"><span>CHAPTER III · THE ANSWER</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>III</div>
+    <h2 class="cht">The Answer: SPHINCS+ and Stateless Hash Signatures</h2>
+
+    <p class="dropcap">NIST's post-quantum signature competition ultimately admitted three lattice-based schemes — and one outlier: <b>SPHINCS+</b> (standardized in 2024 as <b>FIPS 205</b>). The outlier is that it is the only standardized scheme that relies on <b>no new mathematical structure</b> at all: its entire security rests on an old companion the cryptography community has been hammering on for three decades — <b>the hash function</b>.</p>
+
+    <h3>Quantum computers get only a square-root discount on hashes</h3>
+    <p>The best known quantum attacks on hash preimage and collision resistance are Grover-style searches, offering only a quadratic speedup — and that discount is cancelled outright by doubling the hash length. Against SPHINCS+'s Merkle trees and one-time signatures, no known quantum attack holds any meaningful advantage. Contrast that with Shor's exponential demolition of ECDSA. One side loses an entire mathematical structure; the other loses half its security bits and earns them straight back. The gap needs no argument.</p>
+
+    <h3>Statelessness: a life-saving engineering decision</h3>
+    <p>Hash-based signatures carry an ancient curse: one-time keys (such as WOTS+) leak the secret the moment they are used twice. Most schemes manage this "statefully" — strictly tracking which keys have been spent — and state-management failures have caused real private-key leaks throughout history. SPHINCS+'s answer is <b>statelessness</b>: every signature re-derives a fresh path through a full hypertree, never depending on any ledger. Signing for the ten-thousandth time is exactly as safe as signing for the first. That is the core reason NIST admitted it — and the core reason C13 chose it.</p>
+
+    <h3>The C13 parameters: a skeleton carved into a contract</h3>
+    <table>
+      <tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
+      <tr><td class="k">Scheme</td><td class="v">SPHINCS+ C13 (W+C_F+C)</td><td class="k">Robust variant set</td></tr>
+      <tr><td class="k">(h, d, a, k, w)</td><td class="v">22, 2, 19, 7, 8</td><td class="k">Tree height / layers / FORS leaves / thickness / Winternitz</td></tr>
+      <tr><td class="k">WOTS chains / target</td><td class="v">l=43, sum=208</td><td class="k">Chain length &amp; checksum</td></tr>
+      <tr><td class="k">Signature size</td><td class="v">3,688 bytes</td><td class="k">Fully verified on Ethereum</td></tr>
+      <tr><td class="k">Hash function</td><td class="v">keccak256</td><td class="k">Ethereum native precompile</td></tr>
+      <tr><td class="k">Address layout</td><td class="v">FIPS 205 §4.2</td><td class="k">Aligned with the NIST standard</td></tr>
+    </table>
+
+    <p>Verifying a 3,688-byte signature byte-by-byte on the EVM — while most "Ethereum + PQ" discussions remain on paper — is itself an engineering manifesto: <b>post-quantum signatures need not wait for a future chain. They run on mainnet today.</b></p>
+  </div>
+  <div class="pageno">— 08 —</div>
+</section>
+
+<!-- ============ EN CH4 ============ -->
+<section class="page" id="e-c4">
+  <div class="runhead"><span>CHAPTER IV · C13 IDENTITY</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>IV</div>
+    <h2 class="cht">The C13 Identity System: Keys Never Leave the Browser</h2>
+
+    <p class="dropcap">SPHINCS+ answers "what to sign with to be safe." C13 answers "how ordinary people get to use it on-chain." C13 is QuantumDog's post-quantum identity standard: a complete path from 24 English words to a mainnet smart account.</p>
+
+    <h3>An identity is born in four steps</h3>
+    <p><b>Step one — generate the mnemonic locally.</b> Inside a browser tab, a 24-word BIP-39 English mnemonic is generated from secure randomness — the same wordlist Bitcoin uses, but with no third hand involved: key generation runs in an embedded open-source C13 WASM (source: github.com/nconsigny/SPHINCS-). The mnemonic <b>never touches the chain, a server, or another device</b>.</p>
+    <p><b>Step two — derive the post-quantum public key.</b> The mnemonic locally derives a 64-byte SPHINCS+ C13 public key (format: <code>0x</code> + 128 hex characters). The identity ID is computed as <code>keccak256(pkSeed ‖ pkRoot)</code> — identity is hash, hash is identity.</p>
+    <p><b>Step three — register on-chain.</b> Only the public key goes on-chain, via the C13IdentityFactory's <code>register(bytes publicKey)</code>. The factory pre-computes a deterministic smart-account address for the identity — your QDOG balance is simply that account's ERC-20 balance.</p>
+    <p><b>Step four — sign post-quantum transfers.</b> Identity-to-identity transfers are signed locally with SPHINCS+; your Ethereum wallet (MetaMask etc.) submits the transaction and pays the gas. The signing digest covers domain, contract address, chain ID, action type, source identity, nonce, recipient identity and amount — and is checked against the latest on-chain nonce before signing, leaving no room for replay. On-chain, the SphincsC13Asm contract verifies the 3,688-byte signature byte by byte.</p>
+
+    <h3>Design principle: minimal exposure surface</h3>
+    <blockquote>
+      The quantum dog buries its bones in its own backyard.
+      <span class="src">— C13 DESIGN PRINCIPLE</span>
+    </blockquote>
+    <p>This architecture deliberately separates "who holds the keys" from "who pays the gas": the key world is fully post-quantum and offline, while the transaction world reuses existing EVM infrastructure. For users, it feels like backing up a single mnemonic; for the chain, it is a full NIST-standard signature verification. Each side gets the hardest thing its own era has to offer.</p>
+  </div>
+  <div class="pageno">— 11 —</div>
+</section>
+
+<!-- ============ EN CH5 ============ -->
+<section class="page" id="e-c5">
+  <div class="runhead"><span>CHAPTER V · TOKEN &amp; CONTRACTS</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>V</div>
+    <h2 class="cht">The QDOG Token and On-Chain Contracts</h2>
+
+    <p class="dropcap">QDOG itself is a restrained, almost boringly standard ERC-20 — and the restraint is deliberate. The complexity of the post-quantum experiment lives entirely in the identity layer; the token layer should be simple, auditable, and free of surprises.</p>
+
+    <h3>Token specifications</h3>
+    <table>
+      <tr><td class="k">Name / Symbol</td><td class="v">Quantum Dog · QDOG</td></tr>
+      <tr><td class="k">Standard / Network</td><td class="v">ERC-20 · Ethereum Mainnet</td></tr>
+      <tr><td class="k">Total supply</td><td class="v">1,000,000,000 QDOG (fixed · no public mint)</td></tr>
+      <tr><td class="k">Decimals</td><td class="v">18</td></tr>
+      <tr><td class="k">License</td><td class="v">MIT</td></tr>
+    </table>
+
+    <h3>The contract suite (three contracts, all live on mainnet)</h3>
+    <div class="cabar">
+      <div class="lab">QDOG TOKEN · CA ✓ VERIFIED ON-CHAIN</div>
+      <div class="addr"><span id="ca-en">0xa4cccf04340e9a7d8883B506fc9bba11e941f90d</span>
+        <button class="copybtn" onclick="copyCA(this,'ca-en')">COPY</button>
+        <a href="https://etherscan.io/address/0xa4cccf04340e9a7d8883B506fc9bba11e941f90d" target="_blank" rel="noopener">Etherscan ↗</a></div>
+    </div>
+    <table>
+      <tr><th>Contract</th><th>Address / Role</th></tr>
+      <tr><td class="k">SphincsC13Asm<br>(PQ verifier)</td><td class="v">0x7d3d845f35D76E7e6cdf13Ea42e09607145f5Cc2<br><a href="https://etherscan.io/address/0x7d3d845f35D76E7e6cdf13Ea42e09607145f5Cc2" target="_blank" rel="noopener">Etherscan ↗</a> · on-chain SPHINCS+ C13 signature verification · keccak256</td></tr>
+      <tr><td class="k">C13IdentityFactory<br>(identity factory)</td><td class="v">0x03dE2c98bBf9D710c07bA2ec5e1599f6a08F4854<br><a href="https://etherscan.io/address/0x03dE2c98bBf9D710c07bA2ec5e1599f6a08F4854" target="_blank" rel="noopener">Etherscan ↗</a> · register(bytes publicKey) · smart-account lookup</td></tr>
+    </table>
+
+    <h3>Getting started</h3>
+    <p>Open the official single-file C13 wallet (quantumdogcoin.github.io/home/Token/): no installation, no download — mnemonic generation, identity registration, QDOG balance lookup and post-quantum signed transfers all happen inside the browser. Unregistered identities can also be funded first with an ordinary ERC-20 transfer to the predicted account address.</p>
+  </div>
+  <div class="pageno">— 14 —</div>
+</section>
+
+<!-- ============ EN CH6 ============ -->
+<section class="page" id="e-c6">
+  <div class="runhead"><span>CHAPTER VI · RISK DISCLOSURE</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content">
+    <div class="chapter-no"><small>CHAPTER</small>VI</div>
+    <h2 class="cht">Security Philosophy, Limitations &amp; Risk Disclosure</h2>
+
+    <p class="dropcap">QuantumDog's security narrative rests on a single assumption: that hash functions remain secure. It is the <b>most conservative</b> assumption in the post-quantum field — but conservative is not absolute. This chapter puts the limitations on the table. Please read it to the end before deciding how deeply to participate.</p>
+
+    <h3>Known limitations</h3>
+    <p><b>First, experimental status.</b> C13 and QDOG are unaudited research software. The SPHINCS+ algorithm itself has passed multiple rounds of NIST international review, but its specific EVM implementation (SphincsC13Asm, the C13 WASM) is frontier engineering: the code is MIT-licensed and open for community inspection, yet carries no formal audit.</p>
+    <p><b>Second, cost.</b> Every post-quantum signature is 3,688 bytes, and on-chain verification consumes considerable gas — the physical price of pure hash-based signatures on today's Ethereum, and the reason they have not been deployed at scale before. C13 turned the impossible into the expensive. Expensive is progress, not the destination.</p>
+    <p><b>Third, operations.</b> The C13 mnemonic supports the English wordlist only (regardless of UI language); it must be backed up offline on paper — never screenshot or cloud-stored; the empty passphrase carries special semantics — read the official documentation before proceeding.</p>
+
+    <div class="warnbox"><b>Risk disclosure (in the spirit of the original):</b> C13 is unaudited research software; do not store valuable assets in a C13 identity; the tooling is community-run — use at your own risk. This whitepaper is community-written introductory material and does not constitute investment advice.</div>
+
+    <h3>Security philosophy</h3>
+    <p>QuantumDog does not bet on the date of Q-Day, nor on the immortality of any single algorithm. It does exactly one thing: <b>it installs the most conservative post-quantum primitives — fully open-source and verifiable on-chain — into the world's largest smart-contract platform.</b> If Q-Day comes tomorrow, the signatures here still stand. If Q-Day never comes, there is simply one more honest dog guarding the gate.</p>
+  </div>
+  <div class="pageno">— 17 —</div>
+</section>
+
+<!-- ============ EN EPILOGUE + BACKCOVER ============ -->
+<section class="page" id="e-end">
+  <div class="runhead"><span>EPILOGUE</span><span>QUANTUMDOG WHITEPAPER</span></div>
+  <div class="content" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
+    <div class="chapter-no" style="text-align:center"><small>EPILOGUE</small>∎</div>
+    <h2 class="cht" style="border:none;text-align:center">Before Q-Day</h2>
+    <p style="text-align:center;max-width:560px;margin:0 auto">A fixed supply of one billion. No minting, no curves — only hashes.<br>Adopt a quantum dog before the quantum wolf arrives.</p>
+    <blockquote style="text-align:left;max-width:620px;margin:2.5rem auto">
+      Woof. Hashes endure; the bark remains.
+      <span class="src">— THE QUANTUM DOG, 2026</span>
+    </blockquote>
+  </div>
+  <div class="pageno">— 20 —</div>
+</section>
+
+<section class="page backcover">
+  <div>
+    <img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEX7+/z6ixsEAgP82rfjcRWdVyRYLBVdWV2moKXomlWCfX/7wX2CPxWCe4S/usH5voFsGoE6AAAAEHRSTlP/////////////////////zSGylAAAAcZJREFUeNrVlb9u1DAcxz+2QS0Ml/gqFioVn4WQuqCIDl3LwA6oDwCvADvqo9zMxAMwwILEALoniMxWqToS6FIk4jDcXS5xLmckhAS/JXby0e+fv78Y/jOTdtPL1tKcmD4gWt8LdD7s4YUp1FFp7RSktX0PlgLx4HMKQCHSPAQmJezNF6+Sy0qMXDeEBK19CvAkFfepZeBB3nl4cIZMQHsnTV2uXSyBpwZgoscGkPe0tmdBFQ7gCyMH+J9QvO4Cs45Dl8J5F/DLlNx696wN+GUzWpa9C8+ibdeaoLLTj5ervVil3XRS+p19qL+VBw7g7hzxtRvC2uOiKFe7CtKwisOPGtQrB7AjmrrWvRzbidZ6IRkp349NqKi6LptKjX+eukBRMrl1AahRDpa8LzmZLJ5qBNLnfcldX2Zdfbd23m3Zwn6sfFWfBmTv9OZhaVbeab19cLyzj7YCwEUEqGZ9QLXHsDmrG8VACGI5RAAXA6Z/HCIKPOZmS5bhaQJTzjNVCTcIIDNQPpZDPQy8+c0qTARQs5iHLAa4v9jqZvK3AMHU9AF1tB3YDWTcA65mkSQ/ZJt+iGtLDgFOy7cb7yzYvd0s83/qOv4FU/VsnaxNe4YAAAAASUVORK5CYII=" alt="QuantumDog logo">
+    <div class="bt">QuantumDog ($QDOG)</div>
+    <div style="color:var(--muted);margin-top:.5rem">A post-quantum experiment on Ethereum mainnet</div>
+    <div class="links">
+      <a href="https://quantumdogcoin.github.io/home/Token/" target="_blank" rel="noopener">C13 Wallet</a>
+      <a href="https://x.com/QuantumDogCoin" target="_blank" rel="noopener">X · @QuantumDogCoin</a>
+      <a href="https://t.me/QuantumDogCoin" target="_blank" rel="noopener">Telegram · @QuantumDogCoin</a>
+      <a href="https://etherscan.io/address/0xa4cccf04340e9a7d8883B506fc9bba11e941f90d" target="_blank" rel="noopener">Etherscan</a>
+      <a href="https://github.com/nconsigny/SPHINCS-" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div style="font-family:var(--pixel);font-size:.5rem;color:var(--accent-dark);letter-spacing:2px;margin-top:2.5rem">MIT © 2026 · SPHINCS+ C13 · FIPS 205</div>
+  </div>
+</section>
+</div>
+
+</div>
+<script>
+function copyCA(b,id){
+  const t=document.getElementById(id||'ca').textContent.trim();
+  const done=()=>{b.textContent='COPIED ✓';setTimeout(()=>b.textContent='COPY',1600);};
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done).catch(fallback);}else fallback();
+}
+function setLang(l){
+  document.body.className=l;
+  document.documentElement.lang=(l==='zh'?'zh-CN':'en');
+  try{localStorage.setItem('qd-lang',l);}catch(e){}
+  window.scrollTo({top:0,behavior:'auto'});
+}
+(function(){
+  let l='en';
+  try{const s=localStorage.getItem('qd-lang');if(s==='zh'||s==='en')l=s;}catch(e){}
+  document.body.className=l;
+  document.documentElement.lang=(l==='zh'?'zh-CN':'en');
+})();
+</script>
+</body>
+</html>
